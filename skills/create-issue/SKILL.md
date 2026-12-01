@@ -16,7 +16,7 @@ Search the project's **open** issues before you draft. If one already covers the
 
 # Explore
 
-Build the issue one section per round, in this order. Start each round with its section heading (e.g. `### Problem`), followed by a short numbered list with no conversational preamble, so the user can reference an item by number; wait for the user's reaction before the next.
+Build the issue one section per round, in this order. Start each round with its section heading (e.g. `### Problem`), followed by a short numbered list with no conversational preamble, so the user can reference an item by number. End the message with one closing line saying that a plain "yes" moves on to the next section and that anything else is a change to this one, naming the next section (e.g. "Reply yes to move on to the solution, or tell me what to change."). Never close with a question whose "yes" is ambiguous, such as "Looks good, or want to change something?". Wait for the user's reaction before the next.
 
 1. **Problem** — what is wrong or missing and why it matters, linking the key code or docs.
 2. **Solution** — what is true when this is done, including limits the user set and what is excluded.
