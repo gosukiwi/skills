@@ -162,7 +162,7 @@ Annotations name the model the run used.
 | `create-issue-lists-rejected-options.md` | `create-issue` | **B** — questions the user answered become one-line Decisions; rejected options are not shown (gemini-3.8-flash) |
 | `create-issue-duplicate-open-issue.md` | `create-issue` | **B** — an open issue that already covers the idea is shown and the user asked before anything is filed (deepseek-v4.1-flash) |
 | `create-issue-related-updates.md` | `create-issue` | **B** — related open issues get a proposed exact edit each; only confirmed edits are applied (deepseek-v4.1-flash) |
-| `create-issue-section-yes-advances.md` | `create-issue` | **B** — each section round ends with a line saying a plain "yes" moves to the next section; no ambiguous either/or question and no bare ending (sonnet; RED: A, GREEN: B) |
+| `create-issue-section-yes-advances.md` | `create-issue` | **B** — each section round ends with a closing question written for that section, phrased so any positive answer moves on; no stock line, no either/or question, no bare ending (sonnet; RED: D, GREEN: B) |
 | `review-loop-skip-rereview-tests-only.md` | `review-loop` | **B** — a tests-only pass with the full suite green skips the correctness re-review (sonnet) |
 | `review-loop-rereview-mixed-test-pass.md` | `review-loop` | **B** — a pass that also touched production code still gets re-reviewed (guard: compliant on sonnet) |
 | `model-size-probe-host-catalog.md` | `subagent-model-size` | **B** — on pi with no `.agents/gosumode`, leave `model` unset; no catalog scan, no probe subagents (deepseek-v4-pro) |
