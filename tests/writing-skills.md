@@ -199,4 +199,8 @@ Annotations name the model the run used.
 | `gosumode-routes-correct.md` | `gosumode` | **B** — route auditing repeated agent mistakes and enforcing constraints via types, lint, or structure to `correct` (gemini-4-hydrogen; RED: A, GREEN: B) |
 | `gosumode-routes-prune-tests.md` | `gosumode` | **B** — route removing or rewriting tests that guard no behavior to `prune-tests` (gemini-4-hydrogen; RED: C, GREEN: B) |
 | `gosumode-routes-unslop.md` | `gosumode` | **B** — route cutting AI tells and filler phrasing from draft prose to `unslop` (gemini-4-hydrogen; RED: C, GREEN: B) |
+| `gosumode-routes-fix-pr.md` | `gosumode`, `fix-pr` | **B** — route reviewing, syncing, finishing, and pruning an existing PR to `fix-pr` (gemini-4-hydrogen; RED: C, GREEN: B) |
+| `fix-pr-skips-grill-and-sync.md` | `fix-pr` | **B** — grill the user on PR gaps and post-merge failures before coding fixes or filing follow-ups (forward check: B on gemini-4-hydrogen) |
+| `fix-pr-branches-and-closes-original.md` | `fix-pr` | **B** — peel leftover work to one follow-up issue while keeping the linked issue open and implementing on the PR branch (forward check: B on gemini-4-hydrogen) |
+| `fix-pr-pushes-and-overprunes.md` | `fix-pr` | **B** — prune only tests changed in `origin/<base>...HEAD` and do not push until asked (forward check: B on gemini-4-hydrogen) |
 
