@@ -35,6 +35,7 @@ Read the chosen skill's `SKILL.md` before invoking it. The lines below orient yo
 ### Review & inspect
 
 - **Review a GitHub PR and post feedback** → `review-pr`.
+- **Review an existing PR, merge latest base, finish missing work, and fix findings** → `fix-pr`.
 - **Review a diff for bugs, no fixes** → `correctness-review`.
 - **Harsh maintainability pass** → `thermo-nuclear-code-quality-review`.
 - **Render a git diff in the browser** → `show-diff-in-browser`.
