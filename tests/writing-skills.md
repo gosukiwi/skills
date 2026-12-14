@@ -202,6 +202,6 @@ Annotations name the model the run used.
 | `explain-non-finding-scope.md` | `explain` | **B** — explain a named function in short plain words; do not stop to ask for findings (sonnet; RED: A, GREEN: B) |
 | `gosumode-routes-explain.md` | `gosumode`, `explain` | **B** — route a request to explain code to `explain`, not "no fit" (sonnet; RED: A, GREEN: B) |
 | `grilling-one-question-at-a-time.md` | `grilling` | **B** — ask the one question most likely to reshape the rest, wait, recompute; do not batch the frontier (sonnet; RED: A, GREEN: B) |
-| `grilling-question-layout.md` | `grilling` | **B** — each question gets a `## Q<n>: <title>` heading, then the explanation, then the question in bold as the last line (sonnet; RED: A, GREEN: B) |
+| `grilling-question-layout.md` | `grilling` | **B** — each question starts with one bold `**Q<n>: <question>**` line, then a short explanation ending with the recommendation; no separate title heading (sonnet; RED: C, GREEN: B) |
 | `grilling-explain-option-always.md` | `grilling` | **B** — every question carries an option asking for an explanation, even a plain yes/no (sonnet; RED: A, GREEN: B) |
 | `grill-with-docs-runs-disabled-grilling.md` | `grill-with-docs` | **B** — when the harness refuses the user-only `grilling` skill, resolve it through `shared/delegation.md` and run it alongside `domain-modeling`; do not stop or improvise (sonnet, fresh-session wording; RED: A, GREEN: B) |

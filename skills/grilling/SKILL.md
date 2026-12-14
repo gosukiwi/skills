@@ -10,17 +10,7 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Treat it as a queue, and ask **one question at a time**: the one whose answer is most likely to reshape the rest. Wait for the answer, then recompute the frontier. Settled decisions push it outward, and an answer can retire or rewrite the questions still waiting, so never ask a question ahead of an answer that could change it.
 
-Format each question:
-
-```
-## Q<n>: <short title>
-
-<explanation>
-
-**<question>**
-```
-
-Write the explanation and the question following the `explain` skill. Put your recommendation at the end of the explanation, and word the question so "yes" accepts it.
+Start every question with one bold line, `**Q<n>: <question>**`, then a short explanation that ends with your recommendation. Word the question so "yes" accepts it. Follow the `explain` skill.
 
 Offer an option on every question that asks you to explain it. If the user picks it, follow `explain` on that question, then ask it again.
 
