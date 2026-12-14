@@ -20,7 +20,7 @@ Format each question:
 **<question>**
 ```
 
-Write the explanation and the question in the style of the `explain` skill: short and plain, no jargon. Put your recommendation at the end of the explanation, and word the question so "yes" accepts it.
+Write the explanation and the question following the `explain` skill. Put your recommendation at the end of the explanation, and word the question so "yes" accepts it.
 
 Offer an option on every question that asks you to explain it. If the user picks it, follow `explain` on that question, then ask it again.
 
