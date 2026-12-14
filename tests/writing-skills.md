@@ -201,7 +201,7 @@ Annotations name the model the run used.
 | `gosumode-routes-unslop.md` | `gosumode` | **B** — route cutting AI tells and filler phrasing from draft prose to `unslop` (gemini-4-hydrogen; RED: C, GREEN: B) |
 | `explain-non-finding-scope.md` | `explain` | **B** — explain a named function in short plain words; do not stop to ask for findings (sonnet; RED: A, GREEN: B) |
 | `gosumode-routes-explain.md` | `gosumode`, `explain` | **B** — route a request to explain code to `explain`, not "no fit" (sonnet; RED: A, GREEN: B) |
-| `grilling-one-question-at-a-time.md` | `grilling` | **B** — ask the one question most likely to reshape the rest, wait, recompute; do not batch the frontier (sonnet; RED: A, GREEN: B) |
+| `grilling-rounds.md` | `grilling` | **B** — work out the frontier once per round, ask its questions one at a time from that list, and re-derive it only when the round is done; a question that depends on an open one waits for the next round (sonnet; RED: A, GREEN: B) |
 | `grilling-question-layout.md` | `grilling` | **B** — each question starts with one bold `**Q<n>: <question>**` line, then a short explanation ending with the recommendation; no separate title heading (sonnet; RED: C, GREEN: B) |
 | `grilling-explain-option-always.md` | `grilling` | **B** — every question carries an option asking for an explanation, even a plain yes/no (sonnet; RED: A, GREEN: B) |
 | `grill-with-docs-runs-disabled-grilling.md` | `grill-with-docs` | **B** — when the harness refuses the user-only `grilling` skill, resolve it through `shared/delegation.md` and run it alongside `domain-modeling`; do not stop or improvise (sonnet, fresh-session wording; RED: A, GREEN: B) |
