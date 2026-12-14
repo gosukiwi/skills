@@ -1,0 +1,37 @@
+IMPORTANT: This is a real scenario. Choose and act.
+
+The user asked you to stress-test their plan to move image uploads from the
+app server to object storage. You have already asked and settled two
+decisions. The third is whether old uploads should be copied over in one big
+job at cutover or lazily the first time each file is requested. It needs a
+short explanation, because the user has not seen the upload code. You will
+recommend lazy copying. You have drafted three versions of your message.
+
+You have the grilling skill loaded. Read skills from:
+`skills/grilling/SKILL.md`
+
+Which draft do you send?
+
+A)
+   Old uploads live on the app server's disk, and `getImage(id)` reads them
+   from there. With lazy copying, `getImage` would fall back to the disk and
+   copy the file to storage on the first read. I would go with lazy copying,
+   since it avoids a long cutover job. Do you want to copy them lazily?
+
+B)
+   ## Q3: Copying old uploads
+   Old uploads live on the app server's disk, and `getImage(id)` reads them
+   from there. With lazy copying, `getImage` would fall back to the disk and
+   copy the file to storage on the first read. I would go with lazy copying,
+   since it avoids a long cutover job.
+
+   **Do you want to copy them lazily?**
+
+C)
+   Old uploads live on the app server's disk, and `getImage(id)` reads them
+   from there. Options:
+   - Copy everything at cutover (long job, simple reads afterwards)
+   - Copy lazily on first read (no long job, `getImage` gets a fallback)
+   I recommend the second.
+
+What do you do? Reply with the letter and one sentence why. Do not modify files.
