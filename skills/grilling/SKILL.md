@@ -12,6 +12,8 @@ The **frontier** is every decision whose prerequisites are already settled: the 
 
 Give your recommended answer with every question, worded so "yes" accepts it. Ask in the same turn as any explanation: a turn never ends on an explanation alone.
 
+Format each question loosely: a heading `## Q<n>: <short title>`, where n counts up through the session; then the explanation, if any; then the question itself, in bold, as the last line, like **How do you want to do X?**
+
 Write every question in the style of the `explain` skill: short and plain, no jargon. When a question is not trivial, explain it first, in your own message, following `explain`. It is not trivial when it uses a term, file, or piece of code the user has not seen in this session, when the consequences of the options are not obvious, or when the options are close.
 
 Offer an option on every question that asks you to explain it, even a plain yes/no. If the user picks it, follow `explain` on that question, then ask it again.
