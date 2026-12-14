@@ -10,9 +10,7 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Treat it as a queue, and ask **one question at a time**: the one whose answer is most likely to reshape the rest. Wait for the answer, then recompute the frontier. Settled decisions push it outward, and an answer can retire or rewrite the questions still waiting, so never ask a question ahead of an answer that could change it.
 
-Ask several questions together only when the harness shows them to the user one by one, not when it accepts a batch or shows tabs.
-
-Do not impose a question template. Give your recommended answer with every question, worded so "yes" accepts it. Ask in the same turn as any explanation: a turn never ends on an explanation alone.
+Give your recommended answer with every question, worded so "yes" accepts it. Ask in the same turn as any explanation: a turn never ends on an explanation alone.
 
 Write every question in the style of the `explain` skill: short and plain, no jargon. When a question is not trivial, explain it first, in your own message, following `explain`. It is not trivial when it uses a term, file, or piece of code the user has not seen in this session, when the consequences of the options are not obvious, or when the options are close.
 
