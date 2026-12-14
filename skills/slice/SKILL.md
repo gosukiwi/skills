@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 Accepts either a **GitHub issue** or an **ad-hoc scope/brief**. If neither was passed, ask and stop. Never implement.
 
+A **slice** is the part of a request that fits one PR.
+
 If given an issue, fetch it. If given a stated scope, work from that text — do not file a placeholder "original" issue for it.
 
 # Size
@@ -31,7 +33,7 @@ Create a **new** issue that *is* this PR. Narrow the title if needed. When slici
 
 Keep it high-level and unambiguous. Success Criteria must be falsifiable. Out of Scope is drive-by and proximity work a later implementer could take for its own job — not the rest of the original request (that is the tail). Design is approach and decisions — not file paths or type dumps.
 
-The ticket is self-contained: fold every decision made in this session (including per-item or case-by-case rules) into Goal, Success Criteria, Out of Scope, or Design. A fresh session with no conversation history must be able to implement it without guessing. Do not paste conversational transcripts, but never omit agreed choices to keep the ticket short.
+The slice issue is self-contained: fold every decision made in this session (including per-item or case-by-case rules) into Goal, Success Criteria, Out of Scope, or Design. A fresh session with no conversation history must be able to implement it without guessing. Do not paste conversational transcripts, but never omit agreed choices to keep the slice issue short.
 
 Do not write a task list.
 
