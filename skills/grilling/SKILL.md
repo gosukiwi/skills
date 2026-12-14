@@ -10,11 +10,17 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Treat it as a queue, and ask **one question at a time**: the one whose answer is most likely to reshape the rest. Wait for the answer, then recompute the frontier. Settled decisions push it outward, and an answer can retire or rewrite the questions still waiting, so never ask a question ahead of an answer that could change it.
 
-Give your recommended answer with every question, worded so "yes" accepts it. Ask in the same turn as any explanation: a turn never ends on an explanation alone.
+Format each question:
 
-Format each question loosely: a heading `## Q<n>: <short title>`, where n counts up through the session; then the explanation, if any; then the question itself, in bold, as the last line, like **How do you want to do X?**
+```
+## Q<n>: <short title>
 
-Write every question in the style of the `explain` skill: short and plain, no jargon. When a question is not trivial, explain it first, in your own message, following `explain`. It is not trivial when it uses a term, file, or piece of code the user has not seen in this session, when the consequences of the options are not obvious, or when the options are close.
+<explanation>
+
+**<question>**
+```
+
+Write the explanation and the question in the style of the `explain` skill: short and plain, no jargon. Put your recommendation at the end of the explanation, and word the question so "yes" accepts it.
 
 Offer an option on every question that asks you to explain it, even a plain yes/no. If the user picks it, follow `explain` on that question, then ask it again.
 
