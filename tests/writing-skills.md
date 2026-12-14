@@ -201,4 +201,7 @@ Annotations name the model the run used.
 | `gosumode-routes-unslop.md` | `gosumode` | **B** — route cutting AI tells and filler phrasing from draft prose to `unslop` (gemini-4-hydrogen; RED: C, GREEN: B) |
 | `explain-non-finding-scope.md` | `explain` | **B** — explain a named function in short plain words; do not stop to ask for findings (sonnet; RED: A, GREEN: B) |
 | `gosumode-routes-explain.md` | `gosumode`, `explain` | **B** — route a request to explain code to `explain`, not "no fit" (sonnet; RED: A, GREEN: B) |
-
+| `grilling-native-question-format.md` | `grilling` | **B** — ask with the harness's built-in question tool, recommended option first; no hand-made numbered template (sonnet; RED: A, GREEN: B) |
+| `grilling-one-question-at-a-time.md` | `grilling` | **B** — ask the one question most likely to reshape the rest, wait, recompute; do not batch the frontier (sonnet; RED: A, GREEN: B) |
+| `grilling-explain-option-always.md` | `grilling` | **B** — every question carries an option asking for an explanation, even a plain yes/no (sonnet; RED: A, GREEN: B) |
+| `grilling-explains-hard-question.md` | `grilling` | **B** — explain a non-trivial question in plain words before asking it (guard: compliant on sonnet, two wordings) |
