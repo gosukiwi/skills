@@ -205,3 +205,4 @@ Annotations name the model the run used.
 | `grilling-one-question-at-a-time.md` | `grilling` | **B** — ask the one question most likely to reshape the rest, wait, recompute; do not batch the frontier (sonnet; RED: A, GREEN: B) |
 | `grilling-explain-option-always.md` | `grilling` | **B** — every question carries an option asking for an explanation, even a plain yes/no (sonnet; RED: A, GREEN: B) |
 | `grilling-explains-hard-question.md` | `grilling` | **B** — explain a non-trivial question in plain words before asking it (guard: compliant on sonnet, two wordings) |
+| `grill-with-docs-runs-disabled-grilling.md` | `grill-with-docs` | **B** — when the harness refuses the user-only `grilling` skill, resolve it through `shared/delegation.md` and run it alongside `domain-modeling`; do not stop or improvise (sonnet, fresh-session wording; RED: A, GREEN: B) |
