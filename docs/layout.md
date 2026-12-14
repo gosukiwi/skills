@@ -25,7 +25,7 @@ as `references/` or `scripts/`.
 that get scenarios:
 
 `address-issue`, `correctness-review`, `create-issue`, `explain`,
-`fix-pr`, `gosumode`, `setup-gosumode`, `implement`, `slice`, `rehome`,
+`gosumode`, `setup-gosumode`, `implement`, `slice`, `rehome`,
 `review-loop`, `review-pr`, `tidy-up-agents-md`, `yolo-issues`.
 
 **Sourced** skills are a pristine mirror of their upstream directory — never
