@@ -43,7 +43,7 @@ projects. Each skill is a folder in [`skills/`](skills/) with a `SKILL.md`.
 - `fix-pr` — take over an existing PR, merge latest base, grill gaps against the linked issue, implement and review fixes, and prune PR-scoped tests.
 - `review-loop` — fix the bugs a review finds in a loop, then the cleanups worth doing.
 - `show-diff-in-browser` — render git diffs in the browser with word wrap and unified/split views.
-- `explain-finding` — explain a review finding in plain words, with code.
+- `explain` — explain a finding, file, function, diff, or concept in plain words, with code.
 
 ### Prevent repeat mistakes and maintain the repo
 

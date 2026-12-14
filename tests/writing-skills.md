@@ -203,4 +203,6 @@ Annotations name the model the run used.
 | `fix-pr-skips-grill-and-sync.md` | `fix-pr` | **B** — grill the user on PR gaps and post-merge failures before coding fixes or filing follow-ups (forward check: B on gemini-4-hydrogen) |
 | `fix-pr-branches-and-closes-original.md` | `fix-pr` | **B** — peel leftover work to one follow-up issue while keeping the linked issue open and implementing on the PR branch (forward check: B on gemini-4-hydrogen) |
 | `fix-pr-pushes-and-overprunes.md` | `fix-pr` | **B** — prune only tests changed in `origin/<base>...HEAD` and do not push until asked (forward check: B on gemini-4-hydrogen) |
+| `explain-non-finding-scope.md` | `explain` | **B** — explain a named function in short plain words; do not stop to ask for findings (sonnet; RED: A, GREEN: B) |
+| `gosumode-routes-explain.md` | `gosumode`, `explain` | **B** — route a request to explain code to `explain`, not "no fit" (sonnet; RED: A, GREEN: B) |
 
