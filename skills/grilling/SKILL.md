@@ -12,7 +12,7 @@ The **frontier** is every decision whose prerequisites are already settled: the 
 
 Only ask several questions together when the harness shows them to the user one by one. Otherwise, one at a time, even when the harness accepts a batch or the user would see them as tabs.
 
-Ask each question the way the harness does it: use its built-in question tool when it has one, and plain prose when it does not. Do not impose your own question template. Give your recommended answer with every question: in a tool it is the first option, marked as recommended; in prose it is one line. Word each question so "yes" accepts your recommendation.
+Do not impose a question template: ask the way your harness does best. Give your recommended answer with every question, and word each question so "yes" accepts it. A turn never ends on an explanation alone: the question comes in the same turn.
 
 Write every question in the style of the `explain` skill: short and plain, no jargon. When a question is not trivial, explain it first, in your own message before you ask, following `explain`. It is not trivial when it uses a term, file, or piece of code the user has not seen in this session, when the consequences of the options are not obvious, or when the options are close. Judge this yourself.
 
