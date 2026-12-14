@@ -22,7 +22,7 @@ Format each question:
 
 Write the explanation and the question in the style of the `explain` skill: short and plain, no jargon. Put your recommendation at the end of the explanation, and word the question so "yes" accepts it.
 
-Offer an option on every question that asks you to explain it, even a plain yes/no. If the user picks it, follow `explain` on that question, then ask it again.
+Offer an option on every question that asks you to explain it. If the user picks it, follow `explain` on that question, then ask it again.
 
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
 
