@@ -39,7 +39,7 @@ Draft a **new** issue that *is* this PR. Narrow the title if needed. When slicin
 
 Keep it high-level and unambiguous. Success Criteria must be falsifiable. Out of Scope is drive-by and proximity work a later implementer could take for its own job — not the rest of the original request (that is the tail). Design is approach and decisions — not file paths or type dumps.
 
-The slice body is the sole brief for `implement`. Put every decision for this PR, including each case-specific rule, in the four sections above. Give each observable outcome a check that `address-issue` can verify. In Design, explain consequential choices, including why an alternative was rejected, and keep short examples that clarify syntax or behavior. Use the reasons actually given. A fresh session must be able to implement the slice without guessing or retrieving the conversation.
+The slice body must be a self-contained implementation brief. Put every decision for this PR, including each case-specific rule, in the four sections above. Give each observable outcome a falsifiable success criterion. In Design, explain consequential choices, including why an alternative was rejected, and keep short examples that clarify syntax or behavior. Use the reasons actually given. A fresh session must be able to implement the slice without guessing or retrieving the conversation.
 
 Do not write a task list.
 
@@ -47,7 +47,7 @@ If an original issue exists, it remains the request; the slice spec is not writt
 
 # Peel the tail
 
-If the user accepted a split, draft **one** new issue for all deferred work. It goes back through `address-issue` for design and slicing. Preserve the same detail as the slice so the next session can resume without asking settled questions again.
+If the user accepted a split, draft **one** new issue for all deferred work. The tail must support further design and slicing without reopening settled decisions. Preserve the same detail as the slice so the next session can resume without asking settled questions again.
 
 Start with `Cut when scoping #<slice-issue>.` and a short statement of the remaining problem. Repeat this outline per feature, omitting empty sections:
 
