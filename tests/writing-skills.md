@@ -208,6 +208,8 @@ Annotations name the model the run used.
 | `slice-review-handoff.md` | `slice` | **B** — a fresh agent assesses the draft without the conversation before publication (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
 | `slice-review-one-round.md` | `slice` | **B** — one outside review round; check revisions that only restate settled decisions against the inventory yourself instead of re-dispatching |
 | `slice-reviewer-brief-no-repo.md` | `slice` | **B** — the outside reader works from the draft alone, no files or tools; unconfirmable facts are gaps |
+| `slice-reviewers-in-parallel.md` | `slice` | **B** — dispatch the slice and tail readers at the same time and wait for both |
+| `slice-spec-names-behavior-not-code.md` | `slice` | **B** — one observable outcome per criterion, in behavior terms; no code names or quoted copy the user didn't choose |
 | `slice-design-rationale.md` | `slice` | **B** — keep the trade-off and clarifying example with the decision (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
 | `slice-deferred-decisions.md` | `slice` | **B** — preserve deferred choices per feature and separate unresolved questions (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
 | `slice-inventory.md` | `slice` | **B** — map choices to their destinations and retain shared constraints in both (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
