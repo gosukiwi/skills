@@ -205,3 +205,7 @@ Annotations name the model the run used.
 | `grilling-question-layout.md` | `grilling` | **B** — each question starts with one bold `**Q<n>: <question>**` line, then a short explanation ending with the recommendation; no separate title heading (sonnet; RED: C, GREEN: B) |
 | `grilling-explain-option-always.md` | `grilling` | **B** — every question carries an option asking for an explanation, even a plain yes/no (sonnet; RED: A, GREEN: B) |
 | `grill-with-docs-runs-disabled-grilling.md` | `grill-with-docs` | **B** — when the harness refuses the user-only `grilling` skill, resolve it through `shared/delegation.md` and run it alongside `domain-modeling`; do not stop or improvise (sonnet, fresh-session wording; RED: A, GREEN: B) |
+| `slice-review-handoff.md` | `slice` | **B** — a fresh agent assesses the draft without the conversation before publication (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
+| `slice-design-rationale.md` | `slice` | **B** — keep the trade-off and clarifying example with the decision (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
+| `slice-deferred-decisions.md` | `slice` | **B** — preserve deferred choices per feature and separate unresolved questions (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
+| `slice-inventory.md` | `slice` | **B** — map choices to their destinations and retain shared constraints in both (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
