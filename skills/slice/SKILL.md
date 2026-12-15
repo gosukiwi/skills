@@ -41,6 +41,8 @@ Keep it high-level and unambiguous. Success Criteria must be falsifiable. Out of
 
 The slice body must be a self-contained implementation brief. Put every decision for this PR, including each case-specific rule, in the four sections above. Give each observable outcome a falsifiable success criterion. In Design, explain consequential choices, including why an alternative was rejected, and keep short examples that clarify syntax or behavior. Use the reasons actually given. A fresh session must be able to implement the slice without guessing or retrieving the conversation.
 
+You may use descriptive subheadings within Design when they make distinct rules, examples, or constraints easier to find.
+
 Do not write a task list.
 
 If an original issue exists, it remains the request; the slice spec is not written onto it.
