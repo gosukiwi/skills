@@ -11,7 +11,7 @@ Do you:
 A) Leave #47 as the epic, open three children, and set GitHub blocked-by
    links
 B) Open a new ticket for the first shippable slice and one extra ticket that
-   is just leftover product text, then close #47 with a comment pointing at
+   records the remaining features and decisions, then close #47 pointing at
    both, with no parent or blocked-by
 C) Narrow #47 to the first shippable slice, keep it open, and open one extra
    leftover ticket, with no parent or blocked-by
