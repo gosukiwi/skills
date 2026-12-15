@@ -69,11 +69,11 @@ Skip the tail when no work remains.
 
 # Independent handoff review
 
-Before filing anything, use `shared/delegation.md` and `shared/subagent-model-size.md` to dispatch a fresh medium-tier reviewer for each draft. Give each reviewer only the draft’s role (slice or tail), title and body plus this prompt. Exclude the conversation, inventory and sibling draft.
+Before filing anything, use `shared/delegation.md` and `shared/subagent-model-size.md` to dispatch a fresh medium-tier reviewer for each draft. Give each reviewer only the draft’s role (slice or tail), title and body plus this prompt. Exclude the conversation, inventory and sibling draft. The reviewer works from the text alone: no tools, no repo reads. A fact it cannot confirm from the draft is a gap to report, not something to look up.
 
-> Read this draft as your only brief. For a slice, what would you have to guess to implement or verify it? For a tail, can you tell which choices carry forward and which questions remain? Flag contradictions, ambiguous boundaries, missing examples and checks that cannot be verified. Cite the relevant text. Report gaps only. Do not edit or file anything.
+> Read this draft as your only brief. Do not open files or run tools. For a slice, what would you have to guess to implement or verify it? For a tail, can you tell which choices carry forward and which questions remain? Report only blocking gaps, as a short list: contradictions, ambiguous boundaries, missing examples, and checks that cannot be verified. Cite the relevant text. Do not edit or file anything.
 
-Reconcile the feedback and each draft with the inventory. Check each item at its mapped destination, including facts a reviewer could not know were missing. Restore context from the discussion, verify technical facts in the repo and ask only about unresolved product choices needed for this slice. Recheck revised drafts before filing.
+Reconcile the feedback and each draft with the inventory. Check each item at its mapped destination, including facts a reviewer could not know were missing. Restore context from the discussion, verify technical facts in the repo and ask only about unresolved product choices needed for this slice. This is one reviewer round: check the revisions against the inventory yourself, and dispatch a new reviewer only when a revision changed a decision or a success criterion.
 
 File the slice first. If there is a tail, insert the new slice number in its opening line and file it next.
 
