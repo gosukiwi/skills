@@ -10,7 +10,7 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Compute it once per round, then ask its questions **one at a time**, waiting for each answer before the next. A question that depends on another question still open in this round belongs to a _later_ round. An answer can retire or rewrite the questions still waiting in the round: drop or rewrite them rather than ask them as planned. When the round's questions are answered, recompute the frontier and start the next round.
 
-Start every question with one bold line, `**Q<n>: <question>**`, then a short explanation that ends with your recommendation. Word the question so "yes" accepts it. Follow the `explain` skill.
+Write each question as a short explanation that ends with your recommendation, then close the message with one bold line, `**Q<n>: <question>**`, so the question is the last thing and stays short. Word it so "yes" accepts it. Follow the `explain` skill.
 
 Offer an option on every question that asks you to explain it. If the user picks it, follow `explain` on that question, then ask it again.
 
