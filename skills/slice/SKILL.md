@@ -64,7 +64,7 @@ Start with `Cut when scoping #<slice-issue>.` and a short statement of the remai
 ### Open questions
 ```
 
-Keep each decision's rule and reason together. Separate proposals from confirmed choices. Leave undecided points open and never invent criteria to make a feature look ready. No parent, no blocked-by, no `Fixes` links. Skip the tail when no work remains.
+Keep each decision's rule and reason together. Separate proposals from confirmed choices. Examples and Agreed checks are optional and come only from the discussion; never invent them or criteria to make a feature look ready. Leave undecided points open under Open questions rather than answering them. No parent, no blocked-by, no `Fixes` links. Skip the tail when no work remains.
 
 # Metadata
 
