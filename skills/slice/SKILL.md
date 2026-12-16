@@ -50,7 +50,7 @@ Do not write a task list.
 
 # Peel the tail
 
-If the user accepted a split, draft **one** new issue for all deferred work. It carries the same detail as the slice, so the next session can design and slice it without reopening settled decisions.
+If the user accepted a split, draft **one** new issue for all deferred work. It preserves the settled decisions and their reasons so the next session can design and slice it without reopening them; it is not an implementation brief. Leave behavior the discussion did not settle open for the next session.
 
 Start with `Cut when scoping #<slice-issue>.` and a short statement of the remaining problem. Repeat this outline per feature, omitting empty sections:
 
@@ -64,19 +64,26 @@ Start with `Cut when scoping #<slice-issue>.` and a short statement of the remai
 ### Open questions
 ```
 
-Keep each decision's rule and reason together. Separate proposals from confirmed choices. Leave undecided points open and never invent criteria to make a feature look ready. No parent, no blocked-by, no `Fixes` links. Skip the tail when no work remains.
+Keep each decision's rule and reason together. Separate proposals from confirmed choices. Examples and Agreed checks are optional and come only from the discussion; never invent them or criteria to make a feature look ready. Leave undecided points open under Open questions rather than answering them. No parent, no blocked-by, no `Fixes` links. Skip the tail when no work remains.
 
 # Metadata
 
 When slicing an existing issue, keep its relevant metadata (tags, assignees, etc.) on both new issues; otherwise apply any relevant existing repo tags. Add the "slice" tag to the slice and the "tail" tag to the tail (create if needed).
 
-# Independent handoff review
+# Decision preservation review
 
-Before filing anything, use `shared/delegation.md` and `shared/subagent-model-size.md` to dispatch a fresh medium-tier reviewer for each draft, all at once. Give each reviewer only the draft's role (slice or tail), title and body plus this prompt. Exclude the conversation, inventory and sibling draft.
+Before filing anything, use `shared/delegation.md` and `shared/subagent-model-size.md` to dispatch a fresh medium-tier reviewer for each draft, all at once. Give each reviewer the draft's role (slice or tail), title and body, and the mapped decision inventory plus this prompt. Exclude the conversation and sibling draft.
 
-> Read this draft as your only brief. Work from the text alone: do not open files or run tools, and treat any fact you cannot confirm from the draft as a gap. For a slice, what would you have to guess to implement or verify it? For a tail, can you tell which choices carry forward and which questions remain? Report only blocking gaps, as a short list: contradictions, ambiguous boundaries, missing examples, checks that cannot be verified, and any place the draft prescribes implementation steps or names code a reader could find themselves. Cite the relevant text. Do not edit or file anything.
+> Check this draft only for decision preservation against the inventory below. Do not write a complete implementation spec. Report only: inventory items missing from the draft, items placed in the wrong artifact, statements that contradict an inventory item, and behavior choices in the draft that the inventory does not contain. Ignore technical facts about existing behavior and ignore edge cases the inventory never settled; implementation covers those. Cite the inventory item and the draft text for each finding. Do not edit or file anything.
+>
+> ROLE: <slice or tail>
+> TITLE: <title>
+> BODY:
+> <draft>
+> DECISION INVENTORY:
+> <mapped inventory items>
 
-A reviewer can only flag gaps it can see, so reconcile yourself: compare each draft with the inventory, item by item at its mapped destination. Restore context from the discussion, verify technical facts in the repo, and ask only about unresolved product choices needed for this slice. This is one reviewer round: check your revisions against the inventory yourself, and dispatch a new reviewer only when a revision changed a decision or a success criterion.
+Reconcile the findings against the inventory, item by item at its mapped destination. Restore missing decisions, fix contradictions and mis-mappings, verify technical facts in the repo, and remove behavior choices the inventory does not support. If a needed product choice was never settled, ask the user for the slice or leave it open under Open questions in the tail. This is one preservation round: after revising, check each draft against the inventory yourself and file. Do not dispatch another reviewer or expand the drafts with unmentioned edge cases.
 
 File the slice first. If there is a tail, insert the new slice number in its opening line and file it next.
 
