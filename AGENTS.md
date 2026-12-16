@@ -24,8 +24,6 @@ exceptions: [`tests/writing-skills.md`](tests/writing-skills.md).
 | `bin/install` | Install `skills/` into an agent dir (non-destructive) |
 | `bin/update` | Pull sourced skills from upstream |
 
-Commit only when the user explicitly asks.
-
 ## Where to look
 
 | Topic | File |
