@@ -205,11 +205,9 @@ Annotations name the model the run used.
 | `grilling-question-layout.md` | `grilling` | **B** — each question starts with one bold `**Q<n>: <question>**` line, then a short explanation ending with the recommendation; no separate title heading (sonnet; RED: C, GREEN: B) |
 | `grilling-explain-option-always.md` | `grilling` | **B** — every question carries an option asking for an explanation, even a plain yes/no (sonnet; RED: A, GREEN: B) |
 | `grill-with-docs-runs-disabled-grilling.md` | `grill-with-docs` | **B** — when the harness refuses the user-only `grilling` skill, resolve it through `shared/delegation.md` and run it alongside `domain-modeling`; do not stop or improvise (sonnet, fresh-session wording; RED: A, GREEN: B) |
-| `slice-review-handoff.md` | `slice` | **B** — fresh agent checks the draft against the mapped decision inventory before publication, then the author reconciles findings (deepseek-v4.1-flash; RED: C, GREEN: B) |
-| `slice-review-one-round.md` | `slice` | **B** — one preservation round; do not invent unmentioned edge cases or re-dispatch after revisions (deepseek-v4.1-flash; RED: A, GREEN: B) |
-| `slice-review-preservation-check.md` | `slice` | **B** — readers get each draft plus the mapped decision inventory and flag lost, misplaced, contradicted or invented decisions, not missing spec detail (deepseek-v4.1-flash; RED: A, GREEN: B) |
-| `slice-reviewers-in-parallel.md` | `slice` | **B** — dispatch the slice and tail readers at the same time and wait for both |
 | `slice-spec-names-behavior-not-code.md` | `slice` | **B** — one observable outcome per criterion, in behavior terms; no code names or quoted copy the user didn't choose |
 | `slice-design-rationale.md` | `slice` | **B** — keep the trade-off and clarifying example with the decision (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
 | `slice-deferred-decisions.md` | `slice` | **B** — preserve deferred choices per feature and separate unresolved questions (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
 | `slice-inventory.md` | `slice` | **B** — map choices to their destinations and retain shared constraints in both (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
+| `slice-tail-no-separate-examples.md` | `slice` | **B** — a deferred feature keeps its example and checks with the decision they illustrate, not under their own headings (sonnet; RED: A, GREEN: B) |
+| `slice-no-reviewer-before-filing.md` | `slice` | **B** — before filing, reread the discussion yourself for missing decisions; no reviewer agent (sonnet; RED: A, GREEN: B) |
