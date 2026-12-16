@@ -10,20 +10,17 @@ A **slice** is the part of a request that fits one PR. Reduce scope by moving wo
 
 If given an issue, fetch it. If given a stated scope, work from that text. There is no original issue to file or close for it.
 
-# Decision inventory
+# Decisions
 
-Before sizing, list in the session every decision from the request and the discussion, with its reason: intent, behavior, defaults, exceptions, edge cases, constraints, exclusions, agreed checks and examples. Include rejected alternatives when they explain a constraint. Track open questions separately. Mark which choices are proposals or auto-answers. When resuming a tail, carry its decisions forward and flag any conflict with newer evidence.
+The grilling or discussion settled decisions: intent, behavior, defaults, exceptions, constraints, exclusions, and the reasons behind them, including rejected alternatives that explain a constraint. Before drafting, map each one to the slice, the tail, or both. Repeat a shared constraint in every issue that needs it. Keep open questions separate, and mark proposals and auto-answers as such. When resuming a tail, carry its decisions forward and flag any conflict with newer evidence.
 
-Once the scope is clear, map each item to the slice, a deferred feature, or both. Repeat shared constraints wherever a reader needs them. Summarize the discussion in the issues without pasting transcripts or dropping decisions for brevity.
+Summarize the discussion in the issues without pasting transcripts or dropping decisions for brevity.
 
 # Size and split
 
 One issue is one PR: small enough for one agent session to hold the spec and later task coordination, shippable on its own, testable on its own. Work that fails any test is oversized. Sizing alone never files an issue or closes the original.
 
-For an oversized request, only the user picks between two shapes: a slice plus a tail, or the whole request in one PR. Before creating any issue, show both: slice 1's proposed scope and the work that stays out, versus everything in one PR. Recommend the split and say why. Then follow the answer:
-- accepts the split: the tail below may be filed
-- whole request in one PR: the slice is the entire request, with no tail
-- a split of their own: use that split
+For an oversized request, only the user picks the shape: a slice plus a tail, the whole request in one PR, or a split of their own. Before creating any issue, show the first two: slice 1's scope and the work that stays out, versus everything in one PR. Recommend the split and say why. The tail is filed only if the user accepts a split.
 
 # Slice issue
 
@@ -44,7 +41,7 @@ The body is a self-contained implementation brief: a fresh session must be able 
 - **Out of Scope:** drive-by and proximity work a later implementer could take for its own job. Not the rest of the original request; that is the tail.
 - **Design:** approach and decisions, with the reasons actually given, including why an alternative was rejected, and short examples that clarify syntax or behavior.
 
-Name behavior, not code. Leave out file paths, function, helper and type names, and step-by-step changes; the implementer finds those in the repo. Name an identifier only when the decision is about that identifier. Quote exact copy only when the user chose the wording; otherwise refer to the existing message.
+Name behavior, not code: no file paths, function or type names, or step-by-step changes, unless a decision is about that identifier. Quote exact copy only when the user chose the wording.
 
 Do not write a task list.
 
@@ -58,32 +55,19 @@ Start with `Cut when scoping #<slice-issue>.` and a short statement of the remai
 ## <Feature>
 ### Goal
 ### Decisions
-### Examples
-### Agreed checks
 ### Exclusions
 ### Open questions
 ```
 
-Keep each decision's rule and reason together. Separate proposals from confirmed choices. Examples and Agreed checks are optional and come only from the discussion; never invent them or criteria to make a feature look ready. Leave undecided points open under Open questions rather than answering them. No parent, no blocked-by, no `Fixes` links. Skip the tail when no work remains.
+Keep each decision's rule, reason and any example or check from the discussion together. Separate proposals from confirmed choices. Never invent examples or criteria to make a feature look ready. Leave undecided points under Open questions rather than answering them. No parent, no blocked-by, no `Fixes` links. Skip the tail when no work remains.
 
 # Metadata
 
 When slicing an existing issue, keep its relevant metadata (tags, assignees, etc.) on both new issues; otherwise apply any relevant existing repo tags. Add the "slice" tag to the slice and the "tail" tag to the tail (create if needed).
 
-# Decision preservation review
+# Before filing
 
-Before filing anything, use `shared/delegation.md` and `shared/subagent-model-size.md` to dispatch a fresh medium-tier reviewer for each draft, all at once. Give each reviewer the draft's role (slice or tail), title and body, and the mapped decision inventory plus this prompt. Exclude the conversation and sibling draft.
-
-> Check this draft only for decision preservation against the inventory below. Do not write a complete implementation spec. Report only: inventory items missing from the draft, items placed in the wrong artifact, statements that contradict an inventory item, and behavior choices in the draft that the inventory does not contain. Ignore technical facts about existing behavior and ignore edge cases the inventory never settled; implementation covers those. Cite the inventory item and the draft text for each finding. Do not edit or file anything.
->
-> ROLE: <slice or tail>
-> TITLE: <title>
-> BODY:
-> <draft>
-> DECISION INVENTORY:
-> <mapped inventory items>
-
-Reconcile the findings against the inventory, item by item at its mapped destination. Restore missing decisions, fix contradictions and mis-mappings, verify technical facts in the repo, and remove behavior choices the inventory does not support. If a needed product choice was never settled, ask the user for the slice or leave it open under Open questions in the tail. This is one preservation round: after revising, check each draft against the inventory yourself and file. Do not dispatch another reviewer or expand the drafts with unmentioned edge cases.
+Reread the discussion once for any decision that appears in neither draft or sits in the wrong one, and fix the drafts. If a needed product choice was never settled, ask the user for the slice or leave it open in the tail. Do not add edge cases nobody mentioned.
 
 File the slice first. If there is a tail, insert the new slice number in its opening line and file it next.
 
@@ -93,4 +77,4 @@ When slicing an existing issue, close it only after every successor exists, as n
 
 # Stop
 
-Report the slice issue URL, the tail URL if you created one, and whether an original issue was closed. Do not branch or open a PR.
+Report the slice URL, the tail URL if any, and whether the original was closed. Do not branch or open a PR.
