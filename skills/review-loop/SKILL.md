@@ -30,7 +30,7 @@ Fix by dispatching an implementer subagent directly. Size the subagent per `shar
 
 Run step 1 again, re-reviewing for correctness and fixing findings until only Nits remain and the gates are green. If a pass only added or changed tests, skip the re-review once the full test suite passes.
 
-Stop after three review passes. Findings still open at that point are not fixed: put them at the top of the final report as unfixed, so the user decides.
+Fix at most three times. After the third fix, review once more and report what it finds; do not fix again. Findings still open then go at the top of the final report as unfixed, so the user decides.
 
 Report every refuted or downgraded finding with its reason.
 
