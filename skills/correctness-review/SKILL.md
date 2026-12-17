@@ -38,6 +38,4 @@ Only findings. No fixes. For each finding: `Blocker | Should-Fix | Nit`, `file:l
 - **Should-Fix** — likely bug or likely hole with a plausible production path, or an uncovered behavior change when the area has no suite (don't invent a harness).
 - **Nit** — context-dependent or low-probability.
 
-Rank by how likely ordinary use is to hit it, not by how bad the outcome could be. A finding that needs several unlikely conditions to line up is a Nit, even when the outcome is serious.
-
 If nothing qualifies, say so in one line. Do not pad with nits.
