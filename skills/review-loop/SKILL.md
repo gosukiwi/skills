@@ -22,7 +22,7 @@ Run the `correctness-review` skill in a subagent (large tier per `shared/subagen
 
 Triage every correctness review's findings before acting on them. Triage sorts findings into ones to fix and ones to report. "Blocker" and "Should-Fix" below mean the ratings after triage.
 
-- Only an unlikely chain of accidents can trigger it: report it as a Nit, with the reviewer's original rating and the reason, however serious the outcome. Anything someone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks, and is fixed.
+- Only an unlikely chain of accidents can trigger it: report it as a Nit, with the reviewer's original rating and the reason, however serious the outcome. Anything someone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks.
 - It is in code this change did not touch: report it as a follow-up.
 
 ## 2. Loop Fix Findings
