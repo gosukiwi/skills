@@ -22,7 +22,7 @@ Run the `correctness-review` skill in a subagent (large tier per `shared/subagen
 
 ## 2. Loop Fix Findings
 
-Reviewers over-rate findings, so re-classify by how likely it is to happen: a finding that needs several unlikely accidents to line up is a Nit here, however serious the outcome. Report it, do not fix it. A hole that anyone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks.
+Reviewers over-rate findings that only an unlikely chain of accidents can trigger. Those are Nits here, however serious the outcome: report them with the reviewer's original rating and the reason, and do not fix them. Anything someone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks, and is fixed.
 
 Fix only what this change introduced or made worse. A finding in code the change did not touch is a follow-up: report it, do not fix it.
 
