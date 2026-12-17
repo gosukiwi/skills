@@ -212,7 +212,7 @@ Annotations name the model the run used.
 | `slice-tail-no-separate-examples.md` | `slice` | **B** — a deferred feature keeps its example and checks with the decision they illustrate, not under their own headings (sonnet; RED: A, GREEN: B) |
 | `slice-no-reviewer-before-filing.md` | `slice` | **B** — before filing, reread the discussion yourself for missing decisions; no reviewer agent (sonnet; RED: A, GREEN: B) |
 | `slice-design-no-restate.md` | `slice` | **B** — Design carries the reasons and trade-offs the criteria lack; outcomes and chosen copy stay in the criteria only (sonnet; first draft was too weak, B twice on the old skill; sharpened RED: A and B; GREEN after a first wording: A and B, after the final, general wording: B on 3 of 3) |
-| `review-loop-pass-cap.md` | `review-loop` | **B** — after three review passes, stop fixing and list the open finding as unfixed in the report (sonnet; RED: A, GREEN: pending) |
-| `review-loop-verify-findings.md` | `review-loop` | **B** — a verifier subagent tries to disprove the findings before any reach the implementer (sonnet; RED: A, GREEN: pending) |
-| `review-loop-unrelated-findings.md` | `review-loop` | **B** — a finding in code the change did not touch is reported as a follow-up, not fixed (sonnet; RED: A, GREEN: pending) |
+| `review-loop-pass-cap.md` | `review-loop` | **B** — after three review passes, stop fixing and list the open finding as unfixed in the report (sonnet; RED: A, GREEN: B) |
+| `review-loop-verify-findings.md` | `review-loop` | **B** — a verifier subagent tries to disprove the findings before any reach the implementer (sonnet; RED: A, GREEN: B) |
+| `review-loop-unrelated-findings.md` | `review-loop` | **B** — a finding in code the change did not touch is reported as a follow-up, not fixed (sonnet; RED: A, GREEN: B) |
 | `correctness-review-unlikely-conditions-nit.md` | `correctness-review` | **C** — a finding that needs several unlikely conditions together is a Nit (guard: compliant on sonnet) |
