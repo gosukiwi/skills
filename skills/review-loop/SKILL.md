@@ -20,7 +20,7 @@ Treat each review-and-fix pass as one iteration. After implementing that pass's 
 
 Run the `correctness-review` skill in a subagent (large tier per `shared/subagent-model-size.md`) to get the correctness findings.
 
-Triage every correctness review's findings before acting on them, including the re-reviews in step 2 and the final check in step 3. Triage sorts findings into ones to fix and ones to report. "Blocker" and "Should-Fix" below mean the ratings after triage.
+Triage every correctness review's findings before acting on them. Triage sorts findings into ones to fix and ones to report. "Blocker" and "Should-Fix" below mean the ratings after triage.
 
 - Only an unlikely chain of accidents can trigger it: report it as a Nit, with the reviewer's original rating and the reason, however serious the outcome. Anything someone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks, and is fixed.
 - It is in code this change did not touch: report it as a follow-up.
