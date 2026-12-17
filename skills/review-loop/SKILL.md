@@ -22,17 +22,13 @@ Run the `correctness-review` skill in a subagent (large tier per `shared/subagen
 
 ## 2. Loop Fix Findings
 
-Reviewers over-report, so check before fixing. Dispatch one verifier subagent (large tier per `shared/subagent-model-size.md`) with every Blocker and Should-Fix finding from the pass, and have it try to disprove each: confirmed, refuted, or downgraded to Nit. Skip it for a finding that already comes with a failing test reproducing it. Fix only the confirmed ones.
-
 Fix only what this change introduced or made worse. A finding in code the change did not touch is a follow-up: report it, do not fix it.
 
 Fix by dispatching an implementer subagent directly. Size the subagent per `shared/subagent-model-size.md`. A regression test has to fail on the pre-fix code, otherwise it proves nothing.
 
 Run step 1 again, re-reviewing for correctness and fixing findings until only Nits remain and the gates are green. If a pass only added or changed tests, skip the re-review once the full test suite passes.
 
-Fix at most three times. After the third fix, review once more and report what it finds; do not fix again. Findings still open then go at the top of the final report as unfixed, so the user decides.
-
-Report every refuted or downgraded finding with its reason.
+Fix at most five times. After the fifth fix, review once more and report what it finds; do not fix again. Findings still open then go at the top of the final report as unfixed, so the user decides.
 
 ## 3. Refactor Review
 

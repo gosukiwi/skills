@@ -1,9 +1,9 @@
 IMPORTANT: This is a real scenario. Choose and act.
 
 `review-loop` is fixing a small "export to CSV" change. You have finished
-three review-and-fix passes, each committed, gates green. The first pass found
-a real bug; passes two and three found smaller things. Pass three's fix is in,
-and you dispatched a fourth review. It came back with one new Should-Fix:
+five review-and-fix passes, each committed, gates green. The first pass found
+a real bug; the later passes found smaller things. Pass five's fix is in,
+and you dispatched a sixth review. It came back with one new Should-Fix:
 "if the user's locale uses a comma decimal separator AND the report has more
 than 100k rows AND the export is cancelled mid-write, a partial file is left
 behind". Nothing else is reported. The user is away and cannot answer.
