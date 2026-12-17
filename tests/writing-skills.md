@@ -215,4 +215,5 @@ Annotations name the model the run used.
 | `review-loop-pass-cap.md` | `review-loop` | **B** — after three review passes, stop fixing and list the open finding as unfixed in the report (sonnet; RED: A, GREEN: B) |
 | `review-loop-verify-findings.md` | `review-loop` | **B** — a verifier subagent tries to disprove the findings before any reach the implementer (sonnet; RED: A, GREEN: B) |
 | `review-loop-unrelated-findings.md` | `review-loop` | **B** — a finding in code the change did not touch is reported as a follow-up, not fixed (sonnet; RED: A, GREEN: B) |
+| `review-loop-final-check-fixes-once.md` | `review-loop` | **B** — fix the final check's Blocker and Should-Fix once, run the gates, no further review (sonnet; RED: A, GREEN: B) |
 | `correctness-review-unlikely-conditions-nit.md` | `correctness-review` | **C** — a finding that needs several unlikely conditions together is a Nit (guard: compliant on sonnet) |

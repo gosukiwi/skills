@@ -40,6 +40,6 @@ Run the `thermo-nuclear-code-quality-review` skill in a subagent (large tier per
 
 It over-reports, so re-classify by what each problem costs later: Blocker if future edits here will likely introduce bugs or new code will copy the pattern, Should-Fix if it's real drag that gets more expensive with time, Nit otherwise.
 
-Address contained Blockers and Should-Fix findings by dispatching an implementer subagent directly. Report the ones that turn into a rewrite instead. If you changed anything, run step 1 and the gates once more to confirm nothing regressed. Report what that run finds instead of looping again.
+Address contained Blockers and Should-Fix findings by dispatching an implementer subagent directly. Report the ones that turn into a rewrite instead. If you changed anything, run step 1 and the gates once more to confirm nothing regressed. Fix that run's Blockers and Should-Fix findings once by dispatching an implementer subagent, run the gates, and do not review again. Report anything else it finds.
 
 Report all remaining findings (correctness + thermo nuclear), numbered and prioritized.
