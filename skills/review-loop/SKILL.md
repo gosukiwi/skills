@@ -22,9 +22,17 @@ Run the `correctness-review` skill in a subagent (large tier per `shared/subagen
 
 ## 2. Loop Fix Findings
 
-Fix Blockers and Should-Fix findings by dispatching an implementer subagent directly. Size the subagent per `shared/subagent-model-size.md`. A regression test has to fail on the pre-fix code, otherwise it proves nothing.
+Reviewers over-report, so check before fixing. Dispatch one verifier subagent (large tier per `shared/subagent-model-size.md`) with every Blocker and Should-Fix finding from the pass, and have it try to disprove each: confirmed, refuted, or downgraded to Nit. Skip it for a finding that already comes with a failing test reproducing it. Fix only the confirmed ones.
+
+Fix only what this change introduced or made worse. A finding in code the change did not touch is a follow-up: report it, do not fix it.
+
+Fix by dispatching an implementer subagent directly. Size the subagent per `shared/subagent-model-size.md`. A regression test has to fail on the pre-fix code, otherwise it proves nothing.
 
 Run step 1 again, re-reviewing for correctness and fixing findings until only Nits remain and the gates are green. If a pass only added or changed tests, skip the re-review once the full test suite passes.
+
+Stop after three review passes. Findings still open at that point are not fixed: put them at the top of the final report as unfixed, so the user decides.
+
+Report every refuted or downgraded finding with its reason.
 
 ## 3. Refactor Review
 
@@ -32,6 +40,6 @@ Run the `thermo-nuclear-code-quality-review` skill in a subagent (large tier per
 
 It over-reports, so re-classify by what each problem costs later: Blocker if future edits here will likely introduce bugs or new code will copy the pattern, Should-Fix if it's real drag that gets more expensive with time, Nit otherwise.
 
-Address contained Blockers and Should-Fix findings by dispatching an implementer subagent directly. Report the ones that turn into a rewrite instead. If you changed anything, run step 1 and the gates once more to confirm nothing regressed.
+Address contained Blockers and Should-Fix findings by dispatching an implementer subagent directly. Report the ones that turn into a rewrite instead. If you changed anything, run step 1 and the gates once more to confirm nothing regressed. Report what that run finds instead of looping again.
 
 Report all remaining findings (correctness + thermo nuclear), numbered and prioritized.
