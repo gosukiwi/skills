@@ -39,7 +39,7 @@ The body is a self-contained implementation brief: a fresh session must be able 
 
 - **Success Criteria:** one falsifiable, observable outcome each. A criterion that needs several "and"s is several criteria.
 - **Out of Scope:** drive-by and proximity work a later implementer could take for its own job. Not the rest of the original request; that is the tail.
-- **Design:** approach and decisions, with the reasons actually given, including why an alternative was rejected, and short examples that clarify syntax or behavior.
+- **Design:** approach and decisions, with the reasons actually given, including why an alternative was rejected, and short examples that clarify syntax or behavior. The sections are read together as one brief, so Design entries need not stand alone: each outcome and each piece of chosen copy appears once, in Success Criteria, and Design adds only what the criteria can't say.
 
 Name behavior, not code: no file paths, function or type names, or step-by-step changes, unless a decision is about that identifier. Quote exact copy only when the user chose the wording.
 

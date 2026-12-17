@@ -211,3 +211,4 @@ Annotations name the model the run used.
 | `slice-inventory.md` | `slice` | **B** — map choices to their destinations and retain shared constraints in both (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
 | `slice-tail-no-separate-examples.md` | `slice` | **B** — a deferred feature keeps its example and checks with the decision they illustrate, not under their own headings (sonnet; RED: A, GREEN: B) |
 | `slice-no-reviewer-before-filing.md` | `slice` | **B** — before filing, reread the discussion yourself for missing decisions; no reviewer agent (sonnet; RED: A, GREEN: B) |
+| `slice-design-no-restate.md` | `slice` | **B** — Design carries the reasons and trade-offs the criteria lack; outcomes and chosen copy stay in the criteria only (sonnet; first draft was too weak, B twice on the old skill; sharpened RED: A and B; GREEN after a first wording: A and B, after the final wording: B on 3 of 3) |
