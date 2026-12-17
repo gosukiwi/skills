@@ -20,11 +20,13 @@ Treat each review-and-fix pass as one iteration. After implementing that pass's 
 
 Run the `correctness-review` skill in a subagent (large tier per `shared/subagent-model-size.md`) to get the correctness findings.
 
-## 2. Loop Fix Findings
+Triage every correctness review's findings before acting on them, including the re-reviews in step 2 and the final check in step 3. "Blocker" and "Should-Fix" below mean the ratings after triage.
 
 Reviewers over-rate findings that only an unlikely chain of accidents can trigger. Those are Nits here, however serious the outcome: report them with the reviewer's original rating and the reason, and do not fix them. Anything someone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks, and is fixed.
 
 Fix only what this change introduced or made worse. A finding in code the change did not touch is a follow-up: report it, do not fix it.
+
+## 2. Loop Fix Findings
 
 Fix by dispatching an implementer subagent directly. Size the subagent per `shared/subagent-model-size.md`. A regression test has to fail on the pre-fix code, otherwise it proves nothing.
 
