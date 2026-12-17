@@ -16,15 +16,22 @@ Establish this project's gate commands (lint, typecheck, tests) and run them onc
 
 Treat each review-and-fix pass as one iteration. After implementing that pass's fixes and running the relevant checks, create one coherent commit before starting the next review. Do not create empty commits, split one coherent batch into multiple commits, or mix unrelated iterations.
 
-## 1. Correctness Review
+## 1. Correctness Review and Triage
 
 Run the `correctness-review` skill in a subagent (large tier per `shared/subagent-model-size.md`) to get the correctness findings.
 
+Triage every correctness review's findings before acting on them. Triage sorts findings into ones to fix and ones to report. "Blocker" and "Should-Fix" below mean the ratings after triage.
+
+- Only an unlikely chain of accidents can trigger it: report it as a Nit, with the reviewer's original rating and the reason, however serious the outcome. Anything someone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks.
+- It is in code this change did not touch: report it as a follow-up.
+
 ## 2. Loop Fix Findings
 
-Fix Blockers and Should-Fix findings by dispatching an implementer subagent directly. Size the subagent per `shared/subagent-model-size.md`. A regression test has to fail on the pre-fix code, otherwise it proves nothing.
+Fix by dispatching an implementer subagent directly. Size the subagent per `shared/subagent-model-size.md`. A regression test has to fail on the pre-fix code, otherwise it proves nothing.
 
 Run step 1 again, re-reviewing for correctness and fixing findings until only Nits remain and the gates are green. If a pass only added or changed tests, skip the re-review once the full test suite passes.
+
+Fix at most five times. After the fifth fix, review once more and report what it finds; do not fix again. Findings still open then go at the top of the final report as unfixed, so the user decides.
 
 ## 3. Refactor Review
 
@@ -32,6 +39,6 @@ Run the `thermo-nuclear-code-quality-review` skill in a subagent (large tier per
 
 It over-reports, so re-classify by what each problem costs later: Blocker if future edits here will likely introduce bugs or new code will copy the pattern, Should-Fix if it's real drag that gets more expensive with time, Nit otherwise.
 
-Address contained Blockers and Should-Fix findings by dispatching an implementer subagent directly. Report the ones that turn into a rewrite instead. If you changed anything, run step 1 and the gates once more to confirm nothing regressed.
+Address contained Blockers and Should-Fix findings by dispatching an implementer subagent directly. Report the ones that turn into a rewrite instead. If you changed anything, run step 1 and the gates once more to confirm nothing regressed. Fix that run's Blockers and Should-Fix findings once by dispatching an implementer subagent, run the gates, and do not review again. Report anything else it finds.
 
 Report all remaining findings (correctness + thermo nuclear), numbered and prioritized.
