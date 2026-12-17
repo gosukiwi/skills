@@ -16,15 +16,14 @@ Establish this project's gate commands (lint, typecheck, tests) and run them onc
 
 Treat each review-and-fix pass as one iteration. After implementing that pass's fixes and running the relevant checks, create one coherent commit before starting the next review. Do not create empty commits, split one coherent batch into multiple commits, or mix unrelated iterations.
 
-## 1. Correctness Review
+## 1. Correctness Review and Triage
 
 Run the `correctness-review` skill in a subagent (large tier per `shared/subagent-model-size.md`) to get the correctness findings.
 
-Triage every correctness review's findings before acting on them, including the re-reviews in step 2 and the final check in step 3. "Blocker" and "Should-Fix" below mean the ratings after triage.
+Triage every correctness review's findings before acting on them, including the re-reviews in step 2 and the final check in step 3. Triage sorts findings into ones to fix and ones to report. "Blocker" and "Should-Fix" below mean the ratings after triage.
 
-Reviewers over-rate findings that only an unlikely chain of accidents can trigger. Those are Nits here, however serious the outcome: report them with the reviewer's original rating and the reason, and do not fix them. Anything someone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks, and is fixed.
-
-Fix only what this change introduced or made worse. A finding in code the change did not touch is a follow-up: report it, do not fix it.
+- Only an unlikely chain of accidents can trigger it: report it as a Nit, with the reviewer's original rating and the reason, however serious the outcome. Anything someone can trigger on purpose, such as a security flaw, keeps its rating however contrived the request looks, and is fixed.
+- It is in code this change did not touch: report it as a follow-up.
 
 ## 2. Loop Fix Findings
 
