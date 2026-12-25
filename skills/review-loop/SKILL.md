@@ -31,7 +31,7 @@ Fix by dispatching an implementer subagent directly. Size the subagent per `shar
 
 Run step 1 again, re-reviewing for correctness and fixing findings until only Nits remain and the gates are green. If a pass only added or changed tests, skip the re-review once the full test suite passes.
 
-Fix at most five times. After the fifth fix, review once more and report what it finds; do not fix again. Findings still open then go at the top of the final report as unfixed, so the user decides.
+Fix at most five times. After the fifth fix, review once more and report what it finds; do not fix again. Blockers and Should-Fix findings still open then go under "Not fixed" in the final report, so the user decides.
 
 ## 3. Refactor Review
 
@@ -41,4 +41,23 @@ It over-reports, so re-classify by what each problem costs later: Blocker if fut
 
 Address contained Blockers and Should-Fix findings by dispatching an implementer subagent directly. Report the ones that turn into a rewrite instead. If you changed anything, run step 1 and the gates once more to confirm nothing regressed. Fix that run's Blockers and Should-Fix findings once by dispatching an implementer subagent, run the gates, and do not review again. Report anything else it finds.
 
-Report all remaining findings (correctness + thermo nuclear), numbered and prioritized.
+## 4. Report
+
+Report every remaining finding from both reviews under these headings, in this order, omitting empty ones:
+
+- **Not fixed** — open Blockers and Should-Fix findings. Give the rating and why it is still open. Never call these optional.
+- **Needs your decision** — right or wrong depending on what the user wants. Suggest an answer.
+- **Known limitations** — falls short in a case the user can accept. Give the trigger, effect, and recovery. Includes accident-chain findings, with the reviewer's original rating, and follow-ups in code this change did not touch, marked as such.
+- **Cleanups** — no behavior change. Name the cost of leaving it.
+- **Nits** — everything else. Keep them all, since a rating can be wrong.
+
+Start with one line: the count per group and which findings need attention before merging. Number findings once across all groups, most important first within each.
+
+Each entry:
+
+- Holds one problem. Split a finding that mixes two.
+- Opens with a bold sentence: what goes wrong for the user, or for the next developer if users see nothing. Under "Needs your decision", it is the question.
+- Adds at most two short, plain sentences, without code or function names, even if the user wants detail.
+- Ends with its `file:line` in parentheses.
+
+A nit is one plain line plus its `file:line`, and may name code.

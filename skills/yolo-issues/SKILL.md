@@ -48,7 +48,7 @@ Open one PR from the review branch into `main`. Its body starts from `address-is
 - It lists every addressed issue — original, slice, and leftover — with its per-issue PR.
 - It has one `Fixes #<n>` line per slice issue. Their per-issue PRs targeted the review branch, so they did not close on merge.
 - Verification steps for the whole batch, built from the slice issues' Success Criteria.
-- The remaining review findings from all per-issue PRs.
+- One "Review findings" section merging those of all per-issue PRs, in the same groups, renumbered, each naming its issue.
 - An "Unconfirmed decisions" section listing each proposed ADR and glossary change from the run, so the user confirms, changes, or drops each one before merging.
 
 Do not merge the final PR. The user tests and reviews it.
