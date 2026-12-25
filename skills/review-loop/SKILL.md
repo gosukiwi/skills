@@ -53,4 +53,6 @@ Report every remaining finding (correctness + thermo nuclear), grouped by what t
 
 Each entry holds one problem. When a reviewer's finding mixes two, split it and place each part on its own, so the harmless half does not hide the other.
 
-Start with one line that counts the findings per group and says which need attention before merging. Number the findings once across all groups, most important first within each, so the reader can answer "fix 2 and 5". Give each its `file:line`.
+Open each entry with a bold sentence that says what goes wrong for the person using the product, or for the next developer when users see nothing. Under "Needs your decision", that sentence is the question. Add at most two short sentences in plain words, without code or function names, and end with the `file:line` in parentheses. A nit is only one plain line and its `file:line`, and may name the code it is about. The reader can ask to have an entry explained, so keep entries this short even when they want detail.
+
+Start with one line that counts the findings per group and says which need attention before merging. Number the findings once across all groups, most important first within each, so the reader can answer "fix 2 and 5".
