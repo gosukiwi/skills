@@ -43,16 +43,21 @@ Address contained Blockers and Should-Fix findings by dispatching an implementer
 
 ## 4. Report
 
-Report every remaining finding (correctness + thermo nuclear), grouped by what the reader has to do with it. Use these headings in this order and leave out empty ones:
+Report every remaining finding from both reviews under these headings, in this order, omitting empty ones:
 
-- **Not fixed** — Blockers and Should-Fix findings still open, with their rating and why they were not fixed, such as the fix cap or a needed rewrite. Never call these optional.
-- **Needs your decision** — the code may be right or wrong depending on what the user wants. Ask the question and suggest an answer.
-- **Known limitations** — the behavior falls short in a case the user can accept. Say what triggers it, what happens, and how to recover. Accident-chain findings go here with the reviewer's original rating, and follow-ups in code this change did not touch are marked as such.
-- **Cleanups** — no change in behavior, but leaving it has a cost later. Name the cost.
-- **Nits** — everything else, one short line each. Keep them all: a rating can be wrong, and the reader can only catch that if the finding is there.
+- **Not fixed** — open Blockers and Should-Fix findings. Give the rating and why it is still open. Never call these optional.
+- **Needs your decision** — right or wrong depending on what the user wants. Suggest an answer.
+- **Known limitations** — falls short in a case the user can accept. Give the trigger, effect, and recovery. Includes accident-chain findings, with the reviewer's original rating, and follow-ups in code this change did not touch, marked as such.
+- **Cleanups** — no behavior change. Name the cost of leaving it.
+- **Nits** — everything else. Keep them all, since a rating can be wrong.
 
-Each entry holds one problem. When a reviewer's finding mixes two, split it and place each part on its own, so the harmless half does not hide the other.
+Start with one line: the count per group and which findings need attention before merging. Number findings once across all groups, most important first within each.
 
-Open each entry with a bold sentence that says what goes wrong for the person using the product, or for the next developer when users see nothing. Under "Needs your decision", that sentence is the question. Add at most two short sentences in plain words, without code or function names, and end with the `file:line` in parentheses. A nit is only one plain line and its `file:line`, and may name the code it is about. The reader can ask to have an entry explained, so keep entries this short even when they want detail.
+Each entry:
 
-Start with one line that counts the findings per group and says which need attention before merging. Number the findings once across all groups, most important first within each, so the reader can answer "fix 2 and 5".
+- Holds one problem. Split a finding that mixes two.
+- Opens with a bold sentence: what goes wrong for the user, or for the next developer if users see nothing. Under "Needs your decision", it is the question.
+- Adds at most two short, plain sentences, without code or function names, even if the user wants detail.
+- Ends with its `file:line` in parentheses.
+
+A nit is one plain line plus its `file:line`, and may name code.
