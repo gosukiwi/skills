@@ -51,4 +51,6 @@ Report every remaining finding (correctness + thermo nuclear), grouped by what t
 - **Cleanups** — no change in behavior, but leaving it has a cost later. Name the cost.
 - **Nits** — everything else, one short line each. Keep them all: a rating can be wrong, and the reader can only catch that if the finding is there.
 
+Each entry holds one problem. When a reviewer's finding mixes two, split it and place each part on its own, so the harmless half does not hide the other.
+
 Start with one line that counts the findings per group and says which need attention before merging. Number the findings once across all groups, most important first within each, so the reader can answer "fix 2 and 5". Give each its `file:line`.

@@ -221,3 +221,4 @@ Annotations name the model the run used.
 | `review-loop-final-check-fixes-once.md` | `review-loop` | **B** — fix the final check's Blocker and Should-Fix once, run the gates, no further review (sonnet; RED: A, GREEN: B) |
 | `review-loop-report-groups.md` | `review-loop` | **B** — group the final report by what the reader has to do, and keep the nits (sonnet; RED: A, GREEN: B) |
 | `address-issue-open-bug-in-pr.md` | `address-issue` | **B** — an open Should-Fix gets its own section above the rest of the PR findings, never labelled optional (sonnet; RED: A, GREEN: B) |
+| `review-loop-report-mixed-finding.md` | `review-loop` | **B** — a reviewer finding that mixes two problems becomes two report entries (sonnet; first draft was too weak, B on the old skill; sharpened RED: A on 2 of 2, GREEN: B on 2 of 2) |
