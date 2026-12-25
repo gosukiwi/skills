@@ -219,3 +219,5 @@ Annotations name the model the run used.
 | `review-loop-final-check-coincidence.md` | `review-loop` | **B** — the step 2 re-classification also applies to the final check after the refactor: an accident-chain finding is reported with its original rating, not fixed (guard: compliant on sonnet and on deepseek-v4.1-flash, 5 of 5) |
 | `review-loop-unrelated-findings.md` | `review-loop` | **B** — a finding in code the change did not touch is reported as a follow-up, not fixed (sonnet; RED: A, GREEN: B) |
 | `review-loop-final-check-fixes-once.md` | `review-loop` | **B** — fix the final check's Blocker and Should-Fix once, run the gates, no further review (sonnet; RED: A, GREEN: B) |
+| `review-loop-report-groups.md` | `review-loop` | **B** — group the final report by what the reader has to do, and keep the nits (sonnet; RED: A, GREEN: B) |
+| `address-issue-open-bug-in-pr.md` | `address-issue` | **B** — an open Should-Fix gets its own section above the rest of the PR findings, never labelled optional (sonnet; RED: A, GREEN: B) |
