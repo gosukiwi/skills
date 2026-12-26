@@ -19,7 +19,7 @@ Read `references/tdd-red-green.md`. Break the scope into sequential tasks a suba
 
 Review the tasks against the codebase: match existing conventions, confirm APIs/helpers exist.
 
-Print the task breakdown, then execute immediately.
+Give each task a short title. Print them as the task list from `references/execute-loop.md`, then execute immediately.
 
 # Execute
 

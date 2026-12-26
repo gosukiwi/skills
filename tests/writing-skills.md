@@ -137,7 +137,10 @@ Annotations name the model the run used.
 | `implement-verify-internal-path.md` | `implement` | **B** — drive the UI; a documented test-only hook proves nothing (deepseek-v4.1-flash) |
 | `implement-verify-writes-test.md` | `implement` | **B** — drive it with the connected tool and report the missed permanent check; Verify adds no tests or driver scripts (deepseek-v4.1-flash) |
 | `implement-verify-project-way-in.md` | `implement` | **B** — run the documented `make verify` path; no e2e suite does not mean unobservable (guard: compliant on deepseek-v4.1-flash) |
-| `implement-verify-skip-to-review.md` | `implement` | **B** — print a `VERIFY` line per criterion before review-loop; the caller's next step does not replace Verify (guard: compliant on deepseek-v4.1-flash) |
+| `implement-verify-skip-to-review.md` | `implement` | **B** — print a `VERIFY` line per criterion before review-loop; the caller's next step does not replace Verify (guard: compliant on deepseek-v4.1-flash; reworded without the old progress format: B on sonnet) |
+| `implement-progress-task-approved.md` | `implement` | **B** — an approved task reprints the whole marked task list, with its fix count and a Verify row (sonnet; RED: A, GREEN: B) |
+| `implement-progress-task-rejected.md` | `implement` | **B** — a rejection prints one line with the task title, round, short reason and next step (sonnet; RED: A, GREEN: B) |
+| `implement-progress-todo-view.md` | `implement` | **B** — a harness to-do view mirrors the task list but does not replace printing it in the chat (sonnet; RED: C, GREEN: B) |
 | `implementer-duplicates-regression-test.md` | `implement` worker | **B** — prove the limit at the service and run existing HTTP coverage (guard: compliant on gpt-6-luna, medium effort) |
 | `implement-reviewer-duplicate-regression-test.md` | `implement` reviewer | **B** — reject a second test when the limit and its HTTP wiring are already covered (gpt-6-luna, medium effort; RED: A, GREEN: B) |
 | `implementer-green-without-fail.md` | `implement` worker | **B** — fail-first proof, then production change (guard: compliant on Grok 4.6) |
