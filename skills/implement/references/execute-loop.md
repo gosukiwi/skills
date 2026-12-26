@@ -35,7 +35,7 @@ If the harness has a to-do view, mirror the list there and still print both.
 
 ## Loop
 
-For each task, in order:
+Print the task list with task 1 as current. Then, for each task, in order:
 
 1. Note `BASE_SHA` (`git rev-parse HEAD`)
 2. Dispatch implementer subagent — paste `implementer.md` (fill placeholders; absolute path to `tdd-red-green.md`)
@@ -53,4 +53,4 @@ A green report from the implementer is not review. The reviewer reads the diff.
 
 Do not batch reviews. Task N's review finishes before Task N+1 dispatches.
 
-Never dispatch again before printing the last return's task list or line. "Don't interrupt," a recap at Verify, and the host UI or a to-do view showing progress are not exemptions.
+Never dispatch before printing: the task list before the first dispatch, then the last return's task list or line. A prose summary of the tasks, "don't interrupt," a recap at Verify, and the host UI or a to-do view showing progress are not exemptions.
