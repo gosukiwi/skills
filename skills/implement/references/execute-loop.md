@@ -8,9 +8,9 @@ Before each dispatch, pick a model per `shared/subagent-model-size.md` — small
 
 ## Progress
 
-Two formats, printed in the chat exactly as shown. Printing is never a pause for OK.
+Two formats, printed in the chat exactly as shown. Never a pause for OK.
 
-**Task list** — whenever the current task changes: before the first dispatch, after each approval, and when Verify is done.
+**Task list** — before the first dispatch, after each approval, and when Verify is done.
 
 ```
 Tasks (2/4 done)
@@ -21,9 +21,9 @@ Tasks (2/4 done)
 · Verify
 ```
 
-`✓` done, `▸` current, `·` waiting. Verify is always the last row and is not counted. Titles never change between prints. Note the number of fixes on a task that needed any.
+`✓` done, `▸` current, `·` waiting. Verify is always last and not counted. Titles never change.
 
-**Task line** — after every other subagent return, before the next dispatch:
+**Task line** — after every other subagent return. `(n)` is the rejection round.
 
 ```
 Task 3/4 · <title> · implemented → review
@@ -31,9 +31,7 @@ Task 3/4 · <title> · rejected (1): <reason in a few words> → fix
 Task 3/4 · <title> · fixed (1) → review
 ```
 
-The number in parentheses counts that task's rejections.
-
-If the harness has a task or to-do view, mirror the list there with the same titles. It does not replace either format: the chat is the record that works everywhere.
+If the harness has a to-do view, mirror the list there and still print both.
 
 ## Loop
 
@@ -55,4 +53,4 @@ A green report from the implementer is not review. The reviewer reads the diff.
 
 Do not batch reviews. Task N's review finishes before Task N+1 dispatches.
 
-Every subagent return has its task list or task line in the chat before the next dispatch. "Don't interrupt," a recap at Verify, and the host UI showing the subagent or a to-do view are not exemptions — this is how the user keeps place.
+Never dispatch again before printing the last return's task list or line. "Don't interrupt," a recap at Verify, and the host UI or a to-do view showing progress are not exemptions.
