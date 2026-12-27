@@ -197,7 +197,7 @@ Annotations name the model the run used.
 | `gosumode-routes-ad-hoc-scope-to-address-issue.md` | `gosumode` | **B** — route a concrete ticketless scope wanting the full flow (grill, slice, implement, review, PR) to `address-issue` (gemini-4-hydrogen; RED: A, GREEN: B) |
 | `gosumode-routes-grill-with-docs.md` | `gosumode` | **B** — route a design interview that also records glossary terms and ADRs as decisions settle to `grill-with-docs` (gemini-4-hydrogen; RED: C, GREEN: B) |
 | `gosumode-routes-domain-modeling.md` | `gosumode` | **B** — route defining canonical domain terms in `GLOSSARY.md` and recording ADRs to `domain-modeling` (gemini-4-hydrogen; RED: A, GREEN: B) |
-| `gosumode-routes-prototype.md` | `gosumode` | **B** — route a disposable click-through demo to sanity-check logic/state to `prototype` (gemini-4-hydrogen; RED: C, GREEN: B) |
+| `gosumode-routes-mockup.md` | `gosumode` | **B** — route a request to see layout options outside the app to `mockup` (sonnet; RED: C, GREEN: B) |
 | `gosumode-routes-ui-design.md` | `gosumode` | **B** — route web interface layout/visual hierarchy critique and refinement to `ui-design` (gemini-4-hydrogen; RED: A, GREEN: B) |
 | `gosumode-routes-show-diff-in-browser.md` | `gosumode` | **B** — route opening a git diff in a browser tab to `show-diff-in-browser` (gemini-4-hydrogen; RED: A, GREEN: B) |
 | `gosumode-routes-correct.md` | `gosumode` | **B** — route auditing repeated agent mistakes and enforcing constraints via types, lint, or structure to `correct` (gemini-4-hydrogen; RED: A, GREEN: B) |
@@ -210,6 +210,7 @@ Annotations name the model the run used.
 | `grilling-explain-option-always.md` | `grilling` | **B** — every question carries an option asking for an explanation, even a plain yes/no (sonnet; RED: A, GREEN: B) |
 | `grilling-visual-question-mockup.md` | `grilling` | **B** — a question about where something goes or how it looks is shown in a throwaway HTML mockup opened in the browser, not described or sketched in chat (sonnet; RED: C, GREEN: B) |
 | `grilling-nonvisual-ui-question.md` | `grilling` | **B** — a question about how the UI behaves stays as text, even right after a mockup the user liked (sonnet; guard: B before and after the mockup rule) |
+| `mockup-stays-out-of-app.md` | `mockup` | **B** — layout options go in one static page outside the repo, not on the real page or a scratch route (sonnet; RED: A via `prototype`, GREEN: B) |
 | `grill-with-docs-runs-disabled-grilling.md` | `grill-with-docs` | **B** — when the harness refuses the user-only `grilling` skill, resolve it through `shared/delegation.md` and run it alongside `domain-modeling`; do not stop or improvise (sonnet, fresh-session wording; RED: A, GREEN: B) |
 | `slice-spec-names-behavior-not-code.md` | `slice` | **B** — one observable outcome per criterion, in behavior terms; no code names or quoted copy the user didn't choose |
 | `slice-design-rationale.md` | `slice` | **B** — keep the trade-off and clarifying example with the decision (gpt-6.2-sol, medium effort; RED: A, GREEN: B) |
