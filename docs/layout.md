@@ -25,14 +25,14 @@ as `references/` or `scripts/`.
 that get scenarios:
 
 `address-issue`, `correctness-review`, `create-issue`, `explain`,
-`gosumode`, `grill-with-docs`, `grilling`, `setup-gosumode`, `implement`, `slice`, `rehome`,
+`gosumode`, `grill-with-docs`, `grilling`, `mockup`, `setup-gosumode`, `implement`, `slice`, `rehome`,
 `review-loop`, `review-pr`, `tidy-up-agents-md`, `yolo-issues`.
 
 **Sourced** skills are a pristine mirror of their upstream directory — never
 edit them locally, and never add scenarios for them:
 
 `bro`, `correct`, `domain-modeling`, `handoff`,
-`prototype`, `prune-tests`, `thermo-nuclear-code-quality-review`, `unslop`.
+`prune-tests`, `thermo-nuclear-code-quality-review`, `unslop`.
 
 ## skills/shared
 

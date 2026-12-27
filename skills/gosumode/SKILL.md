@@ -28,7 +28,7 @@ Read the chosen skill's `SKILL.md` before invoking it. The lines below orient yo
 - **Stress-test a plan, decision, or idea** → `grilling`.
 - **Stress-test a design and record glossary terms and ADRs as you go** → `grill-with-docs`.
 - **Define domain terminology (`GLOSSARY.md`) or record an ADR** → `domain-modeling`.
-- **Build a throwaway prototype to test logic or explore UI variations** → `prototype`.
+- **See visual options in a quick throwaway page, outside the app** → `mockup`.
 - **Design, refine, or critique a web interface** → `ui-design`.
 - **Find a better home for a concept, module, or repo** → `rehome`.
 

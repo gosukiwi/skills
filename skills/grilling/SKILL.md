@@ -4,7 +4,7 @@ description: Grill the user relentlessly about a plan, decision, or idea. Use wh
 disable-model-invocation: true
 ---
 
-This skill may run the `explain` skill. Read `shared/delegation.md` from your skills directory (such as `~/.gemini/antigravity-cli/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, or `.agents/skills/`) first, and resolve `explain` the way it describes. Run it in this session, not a subagent.
+This skill may run the `explain` and `mockup` skills. Read `shared/delegation.md` from your skills directory (such as `~/.gemini/antigravity-cli/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, or `.agents/skills/`) first, and resolve them the way it describes. Run them in this session, not a subagent.
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
@@ -12,7 +12,7 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 
 Write each question as a short explanation that ends with your recommendation, then close the message with one bold line, `**Q<n>: <question>**`, so the question is the last thing and stays short. Word it so "yes" accepts it. Follow the `explain` skill.
 
-When the user would have to picture the options to choose between them (how something looks, where it goes), show them instead of describing them; a text sketch in chat is not enough. Write one throwaway HTML file in a temp directory with the options side by side, labelled, and your recommendation marked. Use the app's real colors and fonts if it has them. Open it in the browser, then ask the question in chat as usual. Keep it cheap: static, only the part being decided, no app code touched. If it can't be opened, give the file's full path. A question about how the UI behaves stays as text.
+When the user would have to picture the options to choose between them (how something looks, where it goes), show them instead of describing them; a text sketch in chat is not enough. Follow the `mockup` skill, then ask the question in chat as usual. A question about how the UI behaves stays as text.
 
 Offer an option on every question that asks you to explain it. If the user picks it, follow `explain` on that question, then ask it again.
 
