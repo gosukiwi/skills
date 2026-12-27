@@ -12,6 +12,8 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 
 Write each question as a short explanation that ends with your recommendation, then close the message with one bold line, `**Q<n>: <question>**`, so the question is the last thing and stays short. Word it so "yes" accepts it. Follow the `explain` skill.
 
+When the user would have to picture the options to choose between them (how something looks, where it goes), show them instead of describing them; a text sketch in chat is not enough. Write one throwaway HTML file in a temp directory with the options side by side, labelled, and your recommendation marked. Use the app's real colors and fonts if it has them. Open it in the browser, then ask the question in chat as usual. Keep it cheap: static, only the part being decided, no app code touched. If it can't be opened, give the file's full path. A question about how the UI behaves stays as text.
+
 Offer an option on every question that asks you to explain it. If the user picks it, follow `explain` on that question, then ask it again.
 
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
