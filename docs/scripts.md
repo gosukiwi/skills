@@ -48,9 +48,7 @@ entries, and `--update` runs `git pull --ff-only` first.
 & .\bin\install.ps1 --all --link
 ```
 
-Requires Windows PowerShell 5.1+ or PowerShell 7+; `--update` also requires
-Git. `install.cmd` launches it from Command Prompt without changing the
-PowerShell execution policy.
+Requires Windows PowerShell 5.1+ or PowerShell 7+; `--update` also requires Git.
 
 ## bin/update
 
@@ -82,8 +80,7 @@ unauthenticated GitHub API rate limits.
 & .\bin\install.ps1 --all
 ```
 
-Requires Windows PowerShell 5.1+ or PowerShell 7+. `update.cmd` launches it
-from Command Prompt without changing the PowerShell execution policy.
+Requires Windows PowerShell 5.1+ or PowerShell 7+.
 
 ## Model resolver
 

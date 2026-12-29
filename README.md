@@ -78,22 +78,16 @@ To update, `git pull` in the clone and run it again.
 
 ### Windows
 
-Clone the repo, then run the native PowerShell installer (Windows PowerShell
-5.1 or PowerShell 7+):
+Use the PowerShell scripts with Windows PowerShell 5.1+ or PowerShell 7+:
 
 ```powershell
-git clone https://github.com/gosukiwi/skills.git "$HOME\gosukiwi-skills"
-& "$HOME\gosukiwi-skills\bin\install.ps1"
+& .\bin\install.ps1
+& .\bin\update.ps1
 ```
 
-Windows copies skills by default because creating symbolic links requires
-Administrator or Developer Mode. Pass `--link` to opt into links, or `--copy`
-to be explicit. Re-run the installer after `git pull` to refresh copies.
-`install.cmd` is a thin launcher for Command Prompt.
-
-To refresh mirrored skills, run `bin\update.ps1` (or `bin\update.cmd`) before
-the installer. The updater uses built-in PowerShell HTTP cmdlets and needs no
-Python or curl. Run `bin\install.ps1 --help` for all options.
+Installs copy by default; pass `--link` to use symbolic links (requires
+Administrator or Developer Mode). Re-run the installer after `git pull` to
+refresh copies. See [docs/scripts.md](docs/scripts.md) for details.
 
 ## Maintaining this repo
 
