@@ -76,6 +76,19 @@ running it again is safe. Run `bin/install --help` for the options.
 
 To update, `git pull` in the clone and run it again.
 
+### Windows
+
+Use the PowerShell scripts with Windows PowerShell 5.1+ or PowerShell 7+:
+
+```powershell
+& .\bin\install.ps1
+& .\bin\update.ps1
+```
+
+Installs copy by default; pass `--link` to use symbolic links (requires
+Administrator or Developer Mode). Re-run the installer after `git pull` to
+refresh copies. See [docs/scripts.md](docs/scripts.md) for details.
+
 ## Maintaining this repo
 
 `bin/install` links `skills/` into an agent's skills directory, touching only

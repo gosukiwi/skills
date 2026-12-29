@@ -1,14 +1,19 @@
 import os
 from pathlib import Path
-import pty
 import select
 import subprocess
 import tempfile
 import unittest
 
+try:
+    import pty
+except ImportError:
+    pty = None
+
 SCRIPT = Path(__file__).resolve().parents[2] / 'bin/install'
 
 
+@unittest.skipUnless(pty is not None and os.name == 'posix', 'Bash interactive tests require a POSIX pty')
 class InstallPromptTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

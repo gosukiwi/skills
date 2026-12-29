@@ -1,7 +1,8 @@
 # Scripts
 
-Two scripts in `bin/`. Both only touch the skills that come from this repo and
-leave everything else in the destination alone.
+Scripts in `bin/` come in Bash and native PowerShell versions. Both only touch
+the skills that come from this repo and leave everything else in the
+destination alone.
 
 ## bin/install
 
@@ -32,6 +33,23 @@ re-run can refresh and prune those copies too.
 
 Requires `ln` (or `cp` with `--copy`); `--update` additionally requires `git`.
 
+### bin/install.ps1 (Windows)
+
+`install.ps1` has the same destinations and safety behavior as `bin/install`,
+but defaults to copying because Windows symbolic links require Administrator
+or Developer Mode. Use `--link` to opt into symbolic links, or `--copy` to make
+the default explicit. Copies are recorded in `.install-skills-manifest` so
+re-runs refresh and prune only repo-owned entries. `--force` replaces foreign
+entries, and `--update` runs `git pull --ff-only` first.
+
+```powershell
+& .\bin\install.ps1 --all
+& .\bin\install.ps1 --dest "$HOME\.agents\skills"
+& .\bin\install.ps1 --all --link
+```
+
+Requires Windows PowerShell 5.1+ or PowerShell 7+; `--update` also requires Git.
+
 ## bin/update
 
 For every skill that has a `source.json`, reads its `repo` URL, derives the
@@ -44,10 +62,25 @@ never overwritten. Skills without a `source.json` are left untouched.
 Updates run in batches of up to four skills, with one GitHub request at a time
 per skill. The script prints each skill's results together in directory order.
 
-After updating, run `bin/install` to sync the changes.
+After updating, run `bin/install` (or `bin/install.ps1` on Windows) to sync the changes.
 
 Requires `curl` and `python3` (both preinstalled on macOS). The script checks
 for them and exits with instructions if either is missing.
+
+### bin/update.ps1 (Windows)
+
+`update.ps1` provides the same `source.json` handling, recursive GitHub tree
+listing, content comparison, and pruning as `bin/update`. It uses built-in
+`Invoke-RestMethod` and `Invoke-WebRequest`, so Windows needs neither Python
+nor curl. `GH_TOKEN` or `GITHUB_TOKEN` is used when present, which helps avoid
+unauthenticated GitHub API rate limits.
+
+```powershell
+& .\bin\update.ps1
+& .\bin\install.ps1 --all
+```
+
+Requires Windows PowerShell 5.1+ or PowerShell 7+.
 
 ## Model resolver
 
@@ -58,7 +91,8 @@ JSON dispatch options and exits nonzero on malformed config.
 Use `--project-root DIR` when not running from the project root.
 
 The helper ships with `shared/` in both symlink and copy installations. Run its
-unit tests with `make test`. The setup wizard and configuration examples live in
+unit tests with `make test`, or `python -m unittest discover -s tests/unit -v`
+on Windows. The setup wizard and configuration examples live in
 `skills/setup-gosumode/`.
 
 The first config file wins whole, including empty files. Within it, a host tier
