@@ -27,7 +27,7 @@ class ResolverTests(unittest.TestCase):
     def run_resolver(self, host='codex', tier='large'):
         return subprocess.run(
             [sys.executable, str(SCRIPT), '--host', host, '--tier', tier],
-            cwd=self.project, env={**os.environ, 'HOME': str(self.home)},
+            cwd=self.project, env={**os.environ, 'HOME': str(self.home), 'USERPROFILE': str(self.home)},
             capture_output=True, text=True,
         )
 
@@ -107,7 +107,7 @@ reasoning_effort = "high"
         result = subprocess.run(
             [sys.executable, str(SCRIPT), '--host', 'codex', '--tier', 'large',
              '--project-root', str(self.project)], cwd=self.home,
-            env={**os.environ, 'HOME': str(self.home)}, capture_output=True, text=True,
+            env={**os.environ, 'HOME': str(self.home), 'USERPROFILE': str(self.home)}, capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout), {'model': 'project'})
