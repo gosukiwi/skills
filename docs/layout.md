@@ -24,7 +24,7 @@ as `references/` or `scripts/`.
 **Owned** skills have no `source.json`. They are mine to edit, and the only ones
 that get scenarios:
 
-`address-issue`, `correctness-review`, `create-issue`, `explain`,
+`address-issue`, `correctness-review`, `create-issue`, `diagram`, `explain`,
 `gosumode`, `grill-with-docs`, `grilling`, `mockup`, `setup-gosumode`, `implement`, `slice`, `rehome`,
 `review-loop`, `review-pr`, `tidy-up-agents-md`, `yolo-issues`.
 

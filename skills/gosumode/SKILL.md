@@ -50,6 +50,7 @@ Read the chosen skill's `SKILL.md` before invoking it. The lines below orient yo
 
 - **Cut AI tells from writing** → `unslop`.
 - **Restate the last message plainly** → `bro`.
+- **See a long chain of reasoning as a diagram** → `diagram`.
 - **Move context to a fresh session** → `handoff`.
 - **Set up or change worker model tiers** → `setup-gosumode`.
 
