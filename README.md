@@ -54,6 +54,7 @@ projects. Each skill is a folder in [`skills/`](skills/) with a `SKILL.md`.
 
 - `unslop` — cut AI tells from any writing.
 - `bro` — restate the last message in plain words.
+- `diagram` — turn a long chain of reasoning into a one-page visual of its decisions.
 - `handoff` — write a note so another agent can pick up where you left off.
 
 Most skills are mine. A few are mirrored from other repos — mattpocock/skills,
