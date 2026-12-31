@@ -56,8 +56,9 @@ details{max-width:46em;margin:16px auto 0}summary{cursor:pointer;font-weight:600
 <script src="@MERMAID@" integrity="@SRI@" crossorigin="anonymous"></script>
 <script>
 if (window.mermaid) {
+  // Not system-ui: Firefox measures it narrower than it draws it, so text overflows the boxes.
   mermaid.initialize({startOnLoad: false, securityLevel: 'strict', theme: 'base',
-    themeVariables: {fontFamily: 'system-ui, sans-serif', fontSize: '15px'},
+    themeVariables: {fontFamily: 'Arial, sans-serif', fontSize: '15px'},
     flowchart: {htmlLabels: true, useMaxWidth: false, wrappingWidth: 230, nodeSpacing: 32, rankSpacing: 48, padding: 14}});
   mermaid.render('decision-graph', @SOURCE@)
     .then(r => {
