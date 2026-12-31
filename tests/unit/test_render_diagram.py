@@ -62,6 +62,11 @@ class RenderDiagramTests(unittest.TestCase):
         nodes[1]['kind'] = 'maybe'
         self.assert_rejected(graph(nodes=nodes), 'kind must be one of')
 
+    def test_edge_into_assumption_fails(self):
+        nodes = graph()['nodes']
+        nodes[1]['kind'] = 'assumption'
+        self.assert_rejected(graph(nodes=nodes), 'point it the other way')
+
     def test_too_many_nodes_fails(self):
         nodes = [{'id': str(i), 'kind': 'fact', 'text': 'x'} for i in range(16)]
         edges = [{'from': '0', 'to': str(i)} for i in range(1, 16)]

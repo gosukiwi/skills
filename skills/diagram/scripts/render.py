@@ -19,7 +19,7 @@ KINDS = {
     "chosen": ("✓ Chosen", "✓ Chosen"),
     "rejected": ("✕ Rejected", "✕ Rejected"),
     "reversed": ("↺ Agreed, then dropped", "↺ Agreed, then dropped"),
-    "assumption": ("? Assumption", "? Assumption, not checked"),
+    "assumption": ("? Assumed, not checked", "? Assumed, not checked"),
     "fact": ("Fact", None),
 }
 
@@ -41,6 +41,14 @@ h1{font-size:24px;line-height:1.3;max-width:34em;margin:0 auto 16px;text-align:c
 #graph{overflow-x:auto;--mermaid-mainBkg:var(--card);--mermaid-nodeBorder:var(--line);--mermaid-nodeTextColor:var(--fg);--mermaid-lineColor:var(--mut);--mermaid-background:var(--bg);--mermaid-edgeLabelBackground:var(--bg);--mermaid-flowchartEdgeLabelColor:var(--mut)}
 #graph svg{display:block;margin:auto;max-width:100%;height:auto}
 #graph .node text{fill:var(--fg)}
+#graph .node text tspan:not([font-weight]){fill:var(--mut)}
+#graph .node:not(.question) text tspan:first-child{font-size:12.5px;letter-spacing:.02em}
+#graph .node:not(.question) rect{rx:10px}
+#graph .chosen text tspan:first-child{fill:var(--ok)}
+#graph .reversed text tspan:first-child{fill:var(--warn)}
+#graph .question rect{stroke:var(--mut)}
+#graph .edge-thickness-thick path{stroke:var(--ok);stroke-width:2.5px}
+#graph .edge-thickness-thick .marker{fill:var(--ok);stroke:none}
 #graph .chosen rect{fill:var(--okbg);stroke:var(--ok);stroke-width:2.5px}
 #graph .rejected rect{fill:var(--bg)}
 #graph .rejected text{fill:var(--mut)}
@@ -99,12 +107,15 @@ def validate(data):
             errors.append(f"node needs 'id' and 'text': {n}")
         if n.get("kind") not in KINDS:
             errors.append(f"node '{n.get('id')}': kind must be one of {', '.join(KINDS)}")
+    kinds = {n.get("id"): n.get("kind") for n in data["nodes"]}
     linked = set()
     for e in data["edges"]:
         for end in ("from", "to"):
             if e.get(end) not in ids:
                 errors.append(f"edge {end} unknown node '{e.get(end)}'")
             linked.add(e.get(end))
+        if kinds.get(e.get("to")) == "assumption":
+            errors.append(f"edge to assumption '{e['to']}': point it the other way, from the assumption to the decision it supports")
     errors += [f"node '{i}' is not connected to anything" for i in ids if i not in linked]
     return errors
 
@@ -128,6 +139,8 @@ def to_mermaid(data):
         lines.append(f'class {names[n["id"]]} {n["kind"]}')
     for e in data["edges"]:
         arrow = {"chosen": "==>", "rejected": "-.->"}.get(kinds[e["to"]], "-->")
+        if arrow == "==>" and kinds[e["from"]] in ("assumption", "reversed"):
+            arrow = "-->"  # thick arrows trace only the winning path
         label = f'|"{escape(e["label"])}"|' if e.get("label") else ""
         lines.append(f'{names[e["from"]]} {arrow}{label} {names[e["to"]]}')
     return "\n".join(lines)

@@ -33,13 +33,13 @@ python3 <skill-dir>/scripts/render.py <<'JSON'
     {"id": "q", "kind": "question", "text": "Keep the pause?"},
     {"id": "yes", "kind": "chosen", "text": "Keep it", "note": "16 min, less risk"},
     {"id": "no", "kind": "rejected", "text": "Remove it", "note": "6 min, but may get blocked"},
-    {"id": "a", "kind": "assumption", "text": "The pause lowers the risk"}
+    {"id": "a", "kind": "assumption", "text": "The pause lowers the risk", "note": "If wrong, we wait 10 extra minutes for nothing"}
   ],
   "edges": [
     {"from": "p", "to": "q"},
     {"from": "q", "to": "yes"},
     {"from": "q", "to": "no"},
-    {"from": "yes", "to": "a", "label": "relies on"}
+    {"from": "a", "to": "yes", "label": "because we assume"}
   ],
   "details": [{"title": "What it costs", "items": ["A small code change"]}]
 }
@@ -53,11 +53,12 @@ JSON
 | `chosen` | The option that stands at the end |
 | `rejected` | An option turned down when it was weighed |
 | `reversed` | An option agreed first and dropped later |
-| `assumption` | Something relied on but not checked |
+| `assumption` | Something a decision was based on but nobody checked |
 | `fact` | Something checked or measured, or a cause in a chain |
 
 - **Always a graph, never a table.** Turn a comparison into a question with one branch per option, and put the deciding trade-off in each note.
 - **Reversals:** keep the dropped choice and what grew from it. Draw an edge from it to its replacement, labelled with what changed.
+- **Assumptions:** draw the edge from the assumption to the decision it supports, labelled "because we assume". Say in the note what happens if it is wrong; if the reasoning doesn't make that clear, say why it is uncertain.
 - **Small:** about 12 boxes, 15 at most. Keep `text` to a few words and `note` to one short line. `details` is optional and holds what doesn't fit.
 - **Plain words:** no jargon or codes the user hasn't seen.
 
