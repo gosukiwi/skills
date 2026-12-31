@@ -12,32 +12,55 @@ Draw the decisions, not the prose. First reduce the reasoning to:
 - the conclusion
 - each decision that led to it, and what it depended on
 - the options rejected, and why
+- the choices agreed and later dropped, and what changed
 - the facts and assumptions behind them
 
 Use only what the reasoning says. If it never gave a reason, write "not stated"; do not make one up. If you spot a gap or a contradiction, show it as one.
 
 If there are no real choices, comparisons, or branching causes in it, skip the page: say so and give a short numbered list in chat.
 
-## Pick the shape
-
-| Reasoning | Shape |
-|---|---|
-| Choices that depend on earlier choices | Decision tree |
-| Options weighed on the same criteria | Comparison table |
-| One thing causes another | Cause-and-effect chain |
-| Steps or messages between parts | Flow or sequence diagram |
-
-Use one shape. Add a second only when the reasoning has two separate parts.
-
 ## Draw it
 
-Write one static, self-contained HTML file in a temp directory, never in the repo. Use HTML, CSS, and inline SVG: no build step, no libraries, no network requests.
+Describe the graph as JSON and pass it to `scripts/render.py` in this skill's directory. The script does the layout, colors, and legend with Mermaid; don't write HTML or Mermaid yourself.
 
-- **Conclusion first:** one plain sentence at the top.
-- **Small:** about 9 boxes at most, a few words in each. Group what doesn't fit, and put detail behind a click (`<details>`).
-- **Chosen path:** highlighted. Rejected options stay visible but dimmed, each with its reason in a few words.
-- **Facts and assumptions:** mark assumptions with a dashed border and the word "assumption". Never rely on color alone, and add a short legend.
+```bash
+python3 <skill-dir>/scripts/render.py <<'JSON'
+{
+  "title": "Search speed",
+  "conclusion": "Search 3 songs at a time and keep the pause.",
+  "nodes": [
+    {"id": "p", "kind": "problem", "text": "Search is slow", "note": "47 min for 1,000 songs"},
+    {"id": "q", "kind": "question", "text": "Keep the pause?"},
+    {"id": "yes", "kind": "chosen", "text": "Keep it", "note": "16 min, less risk"},
+    {"id": "no", "kind": "rejected", "text": "Remove it", "note": "6 min, but may get blocked"},
+    {"id": "a", "kind": "assumption", "text": "The pause lowers the risk"}
+  ],
+  "edges": [
+    {"from": "p", "to": "q"},
+    {"from": "q", "to": "yes"},
+    {"from": "q", "to": "no"},
+    {"from": "yes", "to": "a", "label": "relies on"}
+  ],
+  "details": [{"title": "What it costs", "items": ["A small code change"]}]
+}
+JSON
+```
+
+| Kind | Use for |
+|---|---|
+| `problem` | What started the reasoning |
+| `question` | A decision point; its options branch from it |
+| `chosen` | The option that stands at the end |
+| `rejected` | An option turned down when it was weighed |
+| `reversed` | An option agreed first and dropped later |
+| `assumption` | Something relied on but not checked |
+| `fact` | Something checked or measured, or a cause in a chain |
+
+- **Always a graph, never a table.** Turn a comparison into a question with one branch per option, and put the deciding trade-off in each note.
+- **Reversals:** keep the dropped choice and what grew from it. Draw an edge from it to its replacement, labelled with what changed.
+- **Small:** about 12 boxes, 15 at most. Keep `text` to a few words and `note` to one short line. `details` is optional and holds what doesn't fit.
 - **Plain words:** no jargon or codes the user hasn't seen.
-- **Readable:** no overlapping text or lines crossing boxes, in light and dark mode.
 
-Open the file in the browser and give its full path. If you can take a screenshot, check the layout and fix what's broken. In chat, add only the conclusion and the weakest assumption, if there is one. Then stop.
+If the script reports errors, fix the JSON and run it again. It prints the path of the page, which is outside the repo. The page needs internet access to load Mermaid; the content stays on the user's machine.
+
+Open the page in the browser and give its full path. If you can take a screenshot, check that it reads well; if it doesn't, simplify the graph. In chat, add only the conclusion and the weakest assumption, if there is one. Then stop.
